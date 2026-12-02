@@ -2,7 +2,7 @@
   "id": "karate-power",
   "programName": "Karate Explosive",
   "focus": "Lengvai ir greitai, be masės, 3 d./sav.",
-  "goal": "Tik karatė naudai, ne raumenų masei: 3 dienos po ~60–70 min. Mažai kartojimų maksimaliu greičiu ir ilgas poilsis, kad kiekvienas kartojimas būtų greitas. Smūgių ir spyrių greitis su guma, reakcijos startai, šuoliai, metimai ir greiti kėlimai. Kai greitis krenta, setą baik. Silpnesnė pusė pirma ir gauna papildomą setą. Ištvermė pabaigoje: A – šuolių intervalai ir raundai su maišu, B – smūgiai su hanteliais, sunki gynyba ir raundai su maišu, C – kovos simuliacija 3 + 2 + 2 + 2 min. Visada po greičio darbo, kad kovoje rankos ir kojos neužsirūgštų.",
+  "goal": "Tik karatė naudai, ne raumenų masei: 3 dienos po ~70–80 min. Mažai kartojimų maksimaliu greičiu ir ilgas poilsis, kad kiekvienas kartojimas būtų greitas. Smūgių ir spyrių greitis su guma, reakcijos startai, šuoliai, metimai ir greiti kėlimai. Kai greitis krenta, setą baik. Silpnesnė pusė pirma ir gauna papildomą setą. Ištvermė pabaigoje: A – šuolių intervalai ir raundai su maišu, B – smūgiai su hanteliais, sunki gynyba ir raundai su maišu, C – kovos simuliacija 3 + 2 + 2 + 2 min. Visada po greičio darbo, kad kovoje rankos ir kojos neužsirūgštų.",
   "days": [
     {
       "id": "A",
@@ -245,24 +245,135 @@
         },
         {
           "id": "PA7",
+          "name": "Bear Plank: rankos ir kojos",
+          "sets": 3,
+          "reps": "1,5 min",
+          "restSeconds": 55,
+          "image": "assets/P_A7.webp",
+          "description": "Pratimas iš kata seminaro. Rankos po pečiais kaip atsispaudimams, keliai sulenkti po klubais ir pakelti 2–3 cm nuo žemės, nugara tiesi. Visą laiką presas įtemptas ir korpusas nejuda: klubai nesisuka ir nekyla, net kai pakeli ranką ar koją. Laikmatis pats rodo eigą ir pypteli: 20 s tiesiog laikai, tada po 10 s dešinė ranka į priekį, kairė koja atgal, kairė ranka, dešinė koja. Paskutinė dalis – priešinga ranka ir koja kartu: pyptelėjus pakeli, 3 s laikai ir lėtai nuleidi, kitas pyptelėjimas – kita pusė. Kvėpuok ramiai, kvapo nesulaikyk. Jei keliai paliečia žemę, iškart vėl pakelk ir tęsk.",
+          "focus": "Core: korpusas tvirtas ir nejuda, kai dirba rankos ir kojos, kaip smūgiuojant ir spiriant.",
+          "seconds": 96,
+          "noWeight": true,
+          "segments": [
+            {
+              "label": "Laikyk: keliai virš žemės",
+              "seconds": 20
+            },
+            {
+              "label": "Dešinė ranka į priekį",
+              "seconds": 10
+            },
+            {
+              "label": "Kairė koja atgal",
+              "seconds": 10
+            },
+            {
+              "label": "Kairė ranka į priekį",
+              "seconds": 10
+            },
+            {
+              "label": "Dešinė koja atgal",
+              "seconds": 10
+            },
+            {
+              "label": "Dešinė ranka + kairė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Kairė ranka + dešinė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Dešinė ranka + kairė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Kairė ranka + dešinė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Dešinė ranka + kairė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Kairė ranka + dešinė koja",
+              "seconds": 6
+            }
+          ],
+          "variants": [
+            {
+              "id": "PA7v",
+              "name": "Dead Bug (3 s)",
+              "tag": "ant nugaros",
+              "sets": 3,
+              "reps": "60 s",
+              "restSeconds": 45,
+              "image": "assets/P_A7v.webp",
+              "description": "Gulėk ant nugaros, rankos ištiestos į lubas, keliai sulenkti 90° virš klubų. Juosmuo visą laiką prispaustas prie grindų. Laikmatis rodo eigą: 12 s laikai pradinę padėtį, tada pyptelėjus lėtai tiesi priešingą ranką už galvos ir koją į priekį, kad liktų 2–3 cm virš grindų, 3 s laikai ir lėtai grąžini; kitas pyptelėjimas – kita pusė. Jei juosmuo kyla nuo grindų, koją tiesk aukščiau.",
+              "focus": "Core: juosmuo lieka prispaustas, kai juda priešinga ranka ir koja.",
+              "seconds": 60,
+              "noWeight": true,
+              "segments": [
+                {
+                  "label": "Laikyk: juosmuo prie grindų",
+                  "seconds": 12
+                },
+                {
+                  "label": "Dešinė ranka + kairė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Kairė ranka + dešinė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Dešinė ranka + kairė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Kairė ranka + dešinė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Dešinė ranka + kairė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Kairė ranka + dešinė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Dešinė ranka + kairė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Kairė ranka + dešinė koja",
+                  "seconds": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PA8",
           "name": "Jump Squat Intervals",
           "sets": 8,
           "reps": "20 s",
           "restSeconds": 5,
-          "image": "assets/P_A7.webp",
+          "image": "assets/P_A8.webp",
           "description": "Intervalai: 20 s kuo daugiau pritūpimų su šuoliu, tada 10 s poilsio (5 s poilsis ir 5 s pasiruošimas), ir taip visus setus. Šuolis nebūtinai aukščiausias: svarbu išlaikyti tempą iki galo. Nusileisk minkštai ant pirštų, keliai neina į vidų. Skaičiuok pakartojimus ir kas savaitę per 20 s padaryk bent vienu daugiau.",
           "focus": "Ištvermė: kojos neapsunksta per kovą ir pratęsimus.",
           "seconds": 20,
           "noWeight": true,
           "variants": [
             {
-              "id": "PA7v",
+              "id": "PA8v",
               "name": "Kick Intervals",
               "tag": "spyriai",
               "sets": 8,
               "reps": "20 s",
               "restSeconds": 5,
-              "image": "assets/P_A7v.webp",
+              "image": "assets/P_A8v.webp",
               "description": "Intervalai su spyriais: 20 s kuo greičiau pakaitomis žemi ir vidutiniai mawashi geri kaire ir dešine, 10 s poilsio, ir taip visus setus. Rankos gynyboje, atraminė koja ant pirštų, po kiekvieno spyrio koja grįžta į stovėseną. Guma nebūtina, su ja sunkiau.",
               "focus": "Ištvermė: spyriai išlieka greiti ir pratęsimuose.",
               "seconds": 20,
@@ -271,12 +382,12 @@
           ]
         },
         {
-          "id": "PA8",
+          "id": "PA9",
           "name": "Raundai su maišu",
           "sets": 3,
           "reps": "3 min",
           "restSeconds": 55,
-          "image": "assets/P_A8.webp",
+          "image": "assets/P_A9.webp",
           "description": "3 raundai po 3 min su 1 min poilsio, kaip karatė treniruotėje, su bintais ar lengvomis pirštinėmis. Raundas eina kaip tavo kova, laikmatis pats rodo eigą ir pypteli: 1-a minutė – pavieniai smūgiai, 2-a – kombinacijos, 3-ia – kombinacijos po 6–8 smūgius, paskutinės 30 s – darbas be sustojimo. Tarp smūgių nuolat judi, tempas toks, kad išlaikytum visus 3 raundus. Po kiekvieno smūgio ranka grįžta į gynybą, kita visą laiką prie veido. Kai rankos dega, jų nenuleisk: atpalaiduok pečius ir iškvėpk su kiekvienu smūgiu. Kai po kelių savaičių taps lengviau, poilsį tarp raundų trumpink iki 45 s, vėliau 30 s.",
           "focus": "Ištvermė: rankos ištveria visą treniruotę ir kovą, kvėpavimas atsistato greičiau.",
           "seconds": 180,
@@ -301,13 +412,13 @@
           ],
           "variants": [
             {
-              "id": "PA8v",
+              "id": "PA9v",
               "name": "Šokdynė + šešėlis",
               "tag": "be maišo",
               "sets": 3,
               "reps": "3 min",
               "restSeconds": 55,
-              "image": "assets/P_A8v.webp",
+              "image": "assets/P_A9v.webp",
               "description": "Raundai be maišo: 3 po 3 min su 1 min poilsio. Laikmatis rodo eigą: 90 s šokdynės lengvai ant pirštų, 60 s šešėlio kovos kombinacijomis (smūgiai ir spyriai į orą, rankos visada gynyboje) ir paskutinės 30 s – darbas be sustojimo. Tempas toks, kad išlaikytum visus 3 raundus. Kai taps lengviau – poilsį trumpink iki 45 s, vėliau 30 s.",
               "focus": "Ištvermė: kvėpavimas ir kojos ištveria visą kovą, rankos nekrenta.",
               "seconds": 180,
@@ -655,23 +766,134 @@
         },
         {
           "id": "PB8",
+          "name": "Dead Bug (3 s)",
+          "sets": 3,
+          "reps": "60 s",
+          "restSeconds": 45,
+          "image": "assets/P_B8.webp",
+          "description": "Gulėk ant nugaros, rankos ištiestos į lubas, keliai sulenkti 90° virš klubų. Juosmuo visą laiką prispaustas prie grindų. Laikmatis rodo eigą: 12 s laikai pradinę padėtį, tada pyptelėjus lėtai tiesi priešingą ranką už galvos ir koją į priekį, kad liktų 2–3 cm virš grindų, 3 s laikai ir lėtai grąžini; kitas pyptelėjimas – kita pusė. Jei juosmuo kyla nuo grindų, koją tiesk aukščiau.",
+          "focus": "Core: juosmuo lieka prispaustas, kai juda priešinga ranka ir koja.",
+          "seconds": 60,
+          "noWeight": true,
+          "segments": [
+            {
+              "label": "Laikyk: juosmuo prie grindų",
+              "seconds": 12
+            },
+            {
+              "label": "Dešinė ranka + kairė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Kairė ranka + dešinė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Dešinė ranka + kairė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Kairė ranka + dešinė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Dešinė ranka + kairė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Kairė ranka + dešinė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Dešinė ranka + kairė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Kairė ranka + dešinė koja",
+              "seconds": 6
+            }
+          ],
+          "variants": [
+            {
+              "id": "PB8v",
+              "name": "Bear Plank: rankos ir kojos",
+              "tag": "iš seminaro",
+              "sets": 3,
+              "reps": "1,5 min",
+              "restSeconds": 55,
+              "image": "assets/P_B8v.webp",
+              "description": "Pratimas iš kata seminaro. Rankos po pečiais kaip atsispaudimams, keliai sulenkti po klubais ir pakelti 2–3 cm nuo žemės, nugara tiesi. Visą laiką presas įtemptas ir korpusas nejuda: klubai nesisuka ir nekyla, net kai pakeli ranką ar koją. Laikmatis pats rodo eigą ir pypteli: 20 s tiesiog laikai, tada po 10 s dešinė ranka į priekį, kairė koja atgal, kairė ranka, dešinė koja. Paskutinė dalis – priešinga ranka ir koja kartu: pyptelėjus pakeli, 3 s laikai ir lėtai nuleidi, kitas pyptelėjimas – kita pusė. Kvėpuok ramiai, kvapo nesulaikyk. Jei keliai paliečia žemę, iškart vėl pakelk ir tęsk.",
+              "focus": "Core: korpusas tvirtas ir nejuda, kai dirba rankos ir kojos, kaip smūgiuojant ir spiriant.",
+              "seconds": 96,
+              "noWeight": true,
+              "segments": [
+                {
+                  "label": "Laikyk: keliai virš žemės",
+                  "seconds": 20
+                },
+                {
+                  "label": "Dešinė ranka į priekį",
+                  "seconds": 10
+                },
+                {
+                  "label": "Kairė koja atgal",
+                  "seconds": 10
+                },
+                {
+                  "label": "Kairė ranka į priekį",
+                  "seconds": 10
+                },
+                {
+                  "label": "Dešinė koja atgal",
+                  "seconds": 10
+                },
+                {
+                  "label": "Dešinė ranka + kairė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Kairė ranka + dešinė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Dešinė ranka + kairė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Kairė ranka + dešinė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Dešinė ranka + kairė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Kairė ranka + dešinė koja",
+                  "seconds": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PB9",
           "name": "Punch-Outs (hanteliai)",
           "sets": 3,
           "reps": "90 s",
           "restSeconds": 30,
-          "image": "assets/P_B8.webp",
+          "image": "assets/P_B9.webp",
           "description": "Kovinė stovėsena, lengvi hanteliai (1–1,5 kg). Kol laikmatis rodo daugiau nei 30 s – greiti tiesūs smūgiai pakaitomis be sustojimo, didžiausiu tempu, kurį išlaikai. Paskutinės 30 s – gynyba su tais pačiais hanteliais, kumščiai prie skruostų. Alkūnės iki galo netiesink, pečiai žemyn, iškvėpk su kiekvienu smūgiu. Kai lengva – sunkesni hanteliai (iki 2 kg) arba +15 s.",
           "focus": "Ištvermė: rankos ištveria kovos tempą ir po to dar laiko gynybą.",
           "seconds": 90,
           "variants": [
             {
-              "id": "PB8v",
+              "id": "PB9v",
               "name": "Plate Press-Outs",
               "tag": "su disku",
               "sets": 3,
               "reps": "90 s",
               "restSeconds": 30,
-              "image": "assets/P_B8v.webp",
+              "image": "assets/P_B9v.webp",
               "description": "Laikyk 2,5–5 kg diską abiem rankomis prie krūtinės. Kol laikmatis rodo daugiau nei 30 s – greitai išstumk diską į priekį ir grąžink be sustojimo, paskutinės 30 s – laikyk jį prie smakro kaip gynybą. Pečiai žemyn, iškvėpk su kiekvienu išstūmimu.",
               "focus": "Ištvermė: rankos ir pečiai nesilpsta kovos gale, gynyba nekrenta.",
               "seconds": 90,
@@ -680,24 +902,24 @@
           ]
         },
         {
-          "id": "PB9",
+          "id": "PB10",
           "name": "Guard Hold (sunkus)",
           "sets": 2,
           "reps": "60 s",
           "restSeconds": 30,
-          "image": "assets/P_B9.webp",
+          "image": "assets/P_B10.webp",
           "description": "Kovinė stovėsena, kiekvienoje rankoje 2,5–5 kg hantelis. Kumščiai prie skruostų, alkūnės žemyn ir arti šonų, pečiai nuleisti. Išlaikyk 60 s; jei gali ilgiau, spausk +15 s ir laikyk, kol dar išlaikai teisingą gynybą. Kai dega, atpalaiduok pečius ir lėtai iškvėpk, bet rankų nenuleisk. Kai 90 s lengva – sunkesni hanteliai.",
           "focus": "Ištvermė: rankos išsilaiko gynyboje prie galvos visą kovą.",
           "seconds": 60,
           "variants": [
             {
-              "id": "PB9v",
+              "id": "PB10v",
               "name": "Dumbbell Guard Punches",
               "tag": "su smūgiais",
               "sets": 2,
               "reps": "60 s",
               "restSeconds": 30,
-              "image": "assets/P_B9v.webp",
+              "image": "assets/P_B10v.webp",
               "description": "Kovinė stovėsena, hanteliai 2–3 kg. 60 s pakaitomis lėti, kontroliuojami tiesūs smūgiai pečių aukštyje: ranka kaskart grįžta į gynybą, kita lieka prie veido. Alkūnės iki galo netiesink, iškvėpk su kiekvienu smūgiu.",
               "focus": "Ištvermė: rankos nekrenta net po ilgų smūgių serijų.",
               "seconds": 60
@@ -705,12 +927,12 @@
           ]
         },
         {
-          "id": "PB10",
+          "id": "PB11",
           "name": "Raundai su maišu",
           "sets": 3,
           "reps": "3 min",
           "restSeconds": 55,
-          "image": "assets/P_B10.webp",
+          "image": "assets/P_B11.webp",
           "description": "3 raundai po 3 min su 1 min poilsio, kaip karatė treniruotėje, su bintais ar lengvomis pirštinėmis. Raundas eina kaip tavo kova, laikmatis pats rodo eigą ir pypteli: 1-a minutė – pavieniai smūgiai, 2-a – kombinacijos, 3-ia – kombinacijos po 6–8 smūgius, paskutinės 30 s – darbas be sustojimo. Tarp smūgių nuolat judi, tempas toks, kad išlaikytum visus 3 raundus. Po kiekvieno smūgio ranka grįžta į gynybą, kita visą laiką prie veido. Kai rankos dega, jų nenuleisk: atpalaiduok pečius ir iškvėpk su kiekvienu smūgiu. Kai po kelių savaičių taps lengviau, poilsį tarp raundų trumpink iki 45 s, vėliau 30 s.",
           "focus": "Ištvermė: rankos ištveria visą treniruotę ir kovą, kvėpavimas atsistato greičiau.",
           "seconds": 180,
@@ -735,13 +957,13 @@
           ],
           "variants": [
             {
-              "id": "PB10v",
+              "id": "PB11v",
               "name": "Šokdynė + šešėlis",
               "tag": "be maišo",
               "sets": 3,
               "reps": "3 min",
               "restSeconds": 55,
-              "image": "assets/P_B10v.webp",
+              "image": "assets/P_B11v.webp",
               "description": "Raundai be maišo: 3 po 3 min su 1 min poilsio. Laikmatis rodo eigą: 90 s šokdynės lengvai ant pirštų, 60 s šešėlio kovos kombinacijomis (smūgiai ir spyriai į orą, rankos visada gynyboje) ir paskutinės 30 s – darbas be sustojimo. Tempas toks, kad išlaikytum visus 3 raundus. Kai taps lengviau – poilsį trumpink iki 45 s, vėliau 30 s.",
               "focus": "Ištvermė: kvėpavimas ir kojos ištveria visą kovą, rankos nekrenta.",
               "seconds": 180,
@@ -1082,11 +1304,122 @@
         },
         {
           "id": "PC8",
+          "name": "Bear Plank: rankos ir kojos",
+          "sets": 3,
+          "reps": "1,5 min",
+          "restSeconds": 55,
+          "image": "assets/P_C8.webp",
+          "description": "Pratimas iš kata seminaro. Rankos po pečiais kaip atsispaudimams, keliai sulenkti po klubais ir pakelti 2–3 cm nuo žemės, nugara tiesi. Visą laiką presas įtemptas ir korpusas nejuda: klubai nesisuka ir nekyla, net kai pakeli ranką ar koją. Laikmatis pats rodo eigą ir pypteli: 20 s tiesiog laikai, tada po 10 s dešinė ranka į priekį, kairė koja atgal, kairė ranka, dešinė koja. Paskutinė dalis – priešinga ranka ir koja kartu: pyptelėjus pakeli, 3 s laikai ir lėtai nuleidi, kitas pyptelėjimas – kita pusė. Kvėpuok ramiai, kvapo nesulaikyk. Jei keliai paliečia žemę, iškart vėl pakelk ir tęsk.",
+          "focus": "Core: korpusas tvirtas ir nejuda, kai dirba rankos ir kojos, kaip smūgiuojant ir spiriant.",
+          "seconds": 96,
+          "noWeight": true,
+          "segments": [
+            {
+              "label": "Laikyk: keliai virš žemės",
+              "seconds": 20
+            },
+            {
+              "label": "Dešinė ranka į priekį",
+              "seconds": 10
+            },
+            {
+              "label": "Kairė koja atgal",
+              "seconds": 10
+            },
+            {
+              "label": "Kairė ranka į priekį",
+              "seconds": 10
+            },
+            {
+              "label": "Dešinė koja atgal",
+              "seconds": 10
+            },
+            {
+              "label": "Dešinė ranka + kairė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Kairė ranka + dešinė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Dešinė ranka + kairė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Kairė ranka + dešinė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Dešinė ranka + kairė koja",
+              "seconds": 6
+            },
+            {
+              "label": "Kairė ranka + dešinė koja",
+              "seconds": 6
+            }
+          ],
+          "variants": [
+            {
+              "id": "PC8v",
+              "name": "Dead Bug (3 s)",
+              "tag": "ant nugaros",
+              "sets": 3,
+              "reps": "60 s",
+              "restSeconds": 45,
+              "image": "assets/P_C8v.webp",
+              "description": "Gulėk ant nugaros, rankos ištiestos į lubas, keliai sulenkti 90° virš klubų. Juosmuo visą laiką prispaustas prie grindų. Laikmatis rodo eigą: 12 s laikai pradinę padėtį, tada pyptelėjus lėtai tiesi priešingą ranką už galvos ir koją į priekį, kad liktų 2–3 cm virš grindų, 3 s laikai ir lėtai grąžini; kitas pyptelėjimas – kita pusė. Jei juosmuo kyla nuo grindų, koją tiesk aukščiau.",
+              "focus": "Core: juosmuo lieka prispaustas, kai juda priešinga ranka ir koja.",
+              "seconds": 60,
+              "noWeight": true,
+              "segments": [
+                {
+                  "label": "Laikyk: juosmuo prie grindų",
+                  "seconds": 12
+                },
+                {
+                  "label": "Dešinė ranka + kairė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Kairė ranka + dešinė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Dešinė ranka + kairė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Kairė ranka + dešinė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Dešinė ranka + kairė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Kairė ranka + dešinė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Dešinė ranka + kairė koja",
+                  "seconds": 6
+                },
+                {
+                  "label": "Kairė ranka + dešinė koja",
+                  "seconds": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PC9",
           "name": "Kova: pagrindinis laikas",
           "sets": 1,
           "reps": "3 min + burpiai",
           "restSeconds": 25,
-          "image": "assets/P_C8.webp",
+          "image": "assets/P_C9.webp",
           "description": "Kovos simuliacija pagal tavo kovos eigą (jei yra maišas – ant maišo). Laikmatis pats rodo, ką daryti, ir pypteli, kai keičiasi: 1-a minutė – pavieniai smūgiai, 10 s burpių max greičiu, 2-a minutė – serijos po 3–4, vėl 10 s burpių, 3-ia minutė – serijos po 5–6, paskutinės 30 s – be sustojimo, max jėga ir greitis, ir dar 10 s burpių. Po burpio iškart atgal į stovėseną. Tarp serijų rankos visada gynyboje, iškvėpk su kiekvienu smūgiu, pečiai atpalaiduoti. Po pagrindinio laiko – pratęsimai, kaip tavo kovose.",
           "focus": "Ištvermė: kovos tempas, net kai kvėpavimas jau dažnas.",
           "seconds": 210,
@@ -1123,13 +1456,13 @@
           ],
           "variants": [
             {
-              "id": "PC8v",
+              "id": "PC9v",
               "name": "Kova su kelių smūgiais",
               "tag": "keliai",
               "sets": 1,
               "reps": "3 min + keliai",
               "restSeconds": 25,
-              "image": "assets/P_C8v.webp",
+              "image": "assets/P_C9v.webp",
               "description": "Ta pati kovos eiga, bet vietoj burpių – 10 s kelių smūgių pakaitomis max greičiu, rankos gynyboje. Tarp serijų nuolat judi ant pirštų, kad kovos tempą išlaikytų ir kojos. Tarp serijų rankos visada gynyboje, iškvėpk su kiekvienu smūgiu, pečiai atpalaiduoti.",
               "focus": "Ištvermė: kojos neapsunksta per kovą.",
               "seconds": 210,
@@ -1168,12 +1501,12 @@
           ]
         },
         {
-          "id": "PC9",
+          "id": "PC10",
           "name": "Kova: pratęsimai",
           "sets": 3,
           "reps": "2 min + burpiai",
           "restSeconds": 25,
-          "image": "assets/P_C9.webp",
+          "image": "assets/P_C10.webp",
           "description": "Iškart po pagrindinio laiko: pratęsimai po 2 min, prieš kiekvieną 30 s pauzė, kaip laukiant teisėjų sprendimo. Laikmatis rodo eigą: 1-a minutė – serijos po 3–4, 10 s burpių, 2-a minutė – serijos po 5–6, paskutinės 30 s – be sustojimo, ir dar 10 s burpių. Tarp serijų rankos visada gynyboje, iškvėpk su kiekvienu smūgiu, pečiai atpalaiduoti. Ilgiausia kova: 3 + 2 + 2 + 2 = 9 min. Pradžioje tai žiauriai sunku – normalu. Jei krenta smūgių kokybė, pailgink poilsį prieš pratęsimus iki 60 s ir kas savaitę trumpink: 45 s, 30 s, vėliau 15 s.",
           "focus": "Ištvermė: jėgų užtenka ir pratęsimams, iki 9 min.",
           "seconds": 140,
@@ -1202,13 +1535,13 @@
           ],
           "variants": [
             {
-              "id": "PC9v",
+              "id": "PC10v",
               "name": "Pratęsimai su kelių smūgiais",
               "tag": "keliai",
               "sets": 3,
               "reps": "2 min + keliai",
               "restSeconds": 25,
-              "image": "assets/P_C9v.webp",
+              "image": "assets/P_C10v.webp",
               "description": "Pratęsimai po 2 min su 30 s pauze, ta pati eiga, bet vietoj burpių – 10 s kelių smūgių pakaitomis max greičiu. Tarp serijų nuolat judi ant pirštų. Pradžioje tai žiauriai sunku – normalu. Jei krenta smūgių kokybė, pailgink poilsį prieš pratęsimus iki 60 s ir kas savaitę trumpink: 45 s, 30 s, vėliau 15 s.",
               "focus": "Ištvermė: jėgų užtenka ir pratęsimams, iki 9 min.",
               "seconds": 140,

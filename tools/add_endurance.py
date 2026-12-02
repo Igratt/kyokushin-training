@@ -19,14 +19,15 @@ round, on two days of every program, after the finishers above (he does them and
 Each round runs like his fight (his correction, same day): minute 1 single strikes, 2 combinations, 3 combinations of
 6-8 strikes, the last 30 s non-stop. Variant: jump rope + shadow fighting, the last 30 s non-stop too.
 
-Run LAST: add_variants.py -> add_hips.py -> make_hard_gym.py -> make_karate_power.py -> add_endurance.py (the others
-rewrite the JSON and drop the finishers). Idempotent: removes its own exercises (by name) and appends them again; the
+Run LAST: add_variants.py -> add_hips.py -> make_hard_gym.py -> make_karate_power.py -> add_core.py, which runs this
+one itself (the others rewrite the JSON and drop the finishers). Idempotent: removes its own exercises (by name) and appends them again; the
 goal sentence starts with MARK and is replaced. Pictures: tools/draw_endurance.py, reused ones renumbered (rebadge.py).
 
 Usage:  py tools/add_endurance.py
 """
 import json
 import os
+import re
 
 import draw_endurance as de
 from rebadge import rebadge
@@ -154,12 +155,12 @@ KINDS = {
     ),
 }
 
-# program -> (id prefix, picture name, {day: [(kind, sets), ...]}, (old, new) in the goal or None, goal sentence)
+# program -> (id prefix, picture name, {day: [(kind, sets), ...]}, (pattern, new) in the goal or None, goal sentence)
 PLAN = {
     "karate-power": ("P", "P_{day}{n}{v}.webp",
                      {"A": [("tabata", 8), ("rounds", 3)], "B": [("punchout", 3), ("guard", 2), ("rounds", 3)],
                       "C": [("fight", 1), ("ext", 3)]},
-                     ("3 dienos po ~50 min", "3 dienos po ~60–70 min"),
+                     (r"3 dienos po ~[\d–]+ min", "3 dienos po ~70–80 min"),  # with the core work (add_core.py)
                      MARK + ": A – šuolių intervalai ir raundai su maišu, B – smūgiai su hanteliais, sunki gynyba ir "
                      "raundai su maišu, C – kovos simuliacija 3 + 2 + 2 + 2 min. Visada po greičio darbo, kad kovoje "
                      "rankos ir kojos neužsirūgštų."),
@@ -239,7 +240,7 @@ def main():
             day["exercises"] = exercises
         goal = prog.get("goal", "").split(" " + MARK)[0].rstrip()
         if swap:
-            goal = goal.replace(*swap)
+            goal = re.sub(swap[0], swap[1], goal)
         prog["goal"] = goal.rstrip(".") + ". " + sentence
         check(prog)
         with open(path, "w", encoding="utf-8") as f:
