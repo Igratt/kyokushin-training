@@ -155,6 +155,17 @@ KINDS = {
     ),
 }
 
+# 2026-12-06, the bodyweight program (no dumbbells): arm endurance by shadow punching; variant = the fight extensions.
+KINDS["shadow"] = (
+    dict(name="Šešėlio serijos", reps="90 s", seconds=90, rest=ROUND_REST, noWeight=True, copy="P_B1.webp",
+         segments=[("Greiti smūgiai be sustojimo", 60), ("Gynyba aukštai + pavieniai", 30)],
+         description="Kovinė stovėsena, be svorių. Laikmatis veda: 60 s tiesių smūgių kuo greičiau be sustojimo, "
+                     "kumščiai grįžta prie smakro, tada pyptelėjus 30 s rankos gynyboje prie galvos ir kas 2–3 s "
+                     "vienas stiprus smūgis. Rankų nenuleisk visas 90 s. " + GUARD_TIP,
+         focus="Rankų ištvermė: gynyba nekrenta ir rankos neužsirūgšta kovos gale."),
+    KINDS["ext"][0],
+)
+
 # program -> (id prefix, picture name, {day: [(kind, sets), ...]}, (pattern, new) in the goal or None, goal sentence)
 PLAN = {
     "karate-power": ("P", "P_{day}{n}{v}.webp",
@@ -176,6 +187,11 @@ PLAN = {
                  None,
                  MARK + ", kad per pertrauką nedingtų karatė kondicija: A – kovos simuliacija 3 + 2 + 2 + 2 min, "
                  "B – smūgiai su hanteliais, C – šuolių intervalai ir raundai su maišu, D – raundai su maišu."),
+    "bodyweight": ("K", "K_{day}{n}{v}.webp",  # 2026-12-06, made by make_bodyweight.py
+                   {"A": [("fight", 1), ("ext", 3)], "B": [("shadow", 3)], "C": [("tabata", 8)]},
+                   None,
+                   MARK + ": A – kovos simuliacija 3 + 2 + 2 + 2 min šešėliu su burpiais, B – šešėlio serijos "
+                   "rankoms, C – šuolių intervalai. D be jų, ten ilgesnis tempimas."),
 }
 
 

@@ -70,15 +70,20 @@ DAYS = {
           ("child", 45), ("straddle", 45)],
 }
 
-data = json.load(open(PATH, encoding="utf-8"))
-for day in data["days"]:
-    plan = DAYS.get(day["id"], [])
-    day["stretches"] = [
-        {"id": f"S_{key}", "name": S[key]["name"], "hold": hold, "sides": S[key]["sides"], "image": f"assets/S_{key}.webp",
-         "description": S[key]["description"], "focus": S[key]["focus"]}
-        for key, hold in plan
-    ]
-    secs = sum((st["hold"] + 5) * st["sides"] for st in day["stretches"])
-    print(day["id"], len(day["stretches"]), "stretches,", round(secs / 60, 1), "min")
-json.dump(data, open(PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-print("unique stretches:", len(S))
+def main():
+    data = json.load(open(PATH, encoding="utf-8"))
+    for day in data["days"]:
+        plan = DAYS.get(day["id"], [])
+        day["stretches"] = [
+            {"id": f"S_{key}", "name": S[key]["name"], "hold": hold, "sides": S[key]["sides"],
+             "image": f"assets/S_{key}.webp", "description": S[key]["description"], "focus": S[key]["focus"]}
+            for key, hold in plan
+        ]
+        secs = sum((st["hold"] + 5) * st["sides"] for st in day["stretches"])
+        print(day["id"], len(day["stretches"]), "stretches,", round(secs / 60, 1), "min")
+    json.dump(data, open(PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print("unique stretches:", len(S))
+
+
+if __name__ == "__main__":  # make_bodyweight.py imports S
+    main()

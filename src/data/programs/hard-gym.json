@@ -687,6 +687,15 @@
           "focus": "klubo vidinė ir išorinė rotacija"
         },
         {
+          "id": "W_ball_squeeze",
+          "name": "Ball Squeeze (kamuolys tarp kelių)",
+          "hold": 40,
+          "sides": 1,
+          "image": "assets/W_ball_squeeze.webp",
+          "description": "Gulėk ant nugaros, keliai sulenkti, pėdos ant grindų, tarp kelių minkštas kamuolys ar sulankstyta pagalvė. 5 s spausk keliais, 5 s atleisk, ir taip iki pyptelėjimo. Pirmus kartus spausk pusę jėgos, paskutinius – iš visų jėgų.",
+          "focus": "kirkšnis ir šlaunų vidus prieš spyrius: mažiau patempimų, tvirtesnė stovėsena"
+        },
+        {
           "id": "W_cossack",
           "name": "Cossack Squat (savo svoris)",
           "hold": 30,
@@ -1579,6 +1588,15 @@
           "image": "assets/W_9090.webp",
           "description": "Sėsk ant grindų, abu keliai sulenkti 90°: viena koja priekyje, kita šone. Nekeldamas pėdų lėtai versk kelius į kitą pusę ir atgal. Nugara tiesi, rankomis gali atsiremti.",
           "focus": "klubo vidinė ir išorinė rotacija"
+        },
+        {
+          "id": "W_ball_squeeze",
+          "name": "Ball Squeeze (kamuolys tarp kelių)",
+          "hold": 40,
+          "sides": 1,
+          "image": "assets/W_ball_squeeze.webp",
+          "description": "Gulėk ant nugaros, keliai sulenkti, pėdos ant grindų, tarp kelių minkštas kamuolys ar sulankstyta pagalvė. 5 s spausk keliais, 5 s atleisk, ir taip iki pyptelėjimo. Pirmus kartus spausk pusę jėgos, paskutinius – iš visų jėgų.",
+          "focus": "kirkšnis ir šlaunų vidus prieš spyrius: mažiau patempimų, tvirtesnė stovėsena"
         },
         {
           "id": "W_cossack",

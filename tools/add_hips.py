@@ -53,6 +53,10 @@ WARMUP_ITEMS = {
     "deep_squat": _w("deep_squat", "Deep Squat Hold (gilus pritūpimas)", 30, 1,
                      "Leiskis į gilų pritūpimą, kulnai prie žemės. Alkūnėmis švelniai stumk kelius į šonus ir lėtai linguok iš kairės į dešinę.",
                      "klubų ir čiurnų mobilumas pritūpimui"),
+    # 2026-12-06 his ask: the ball squeeze in every program (lower-body and whole-body days)
+    "ball_squeeze": _w("ball_squeeze", "Ball Squeeze (kamuolys tarp kelių)", 40, 1,
+                       "Gulėk ant nugaros, keliai sulenkti, pėdos ant grindų, tarp kelių minkštas kamuolys ar sulankstyta pagalvė. 5 s spausk keliais, 5 s atleisk, ir taip iki pyptelėjimo. Pirmus kartus spausk pusę jėgos, paskutinius – iš visų jėgų.",
+                       "kirkšnis ir šlaunų vidus prieš spyrius: mažiau patempimų, tvirtesnė stovėsena"),
 }
 
 # Order of the whole-body warm-up, top down. Some drills only on upper- or lower-body days; a full-body day gets both.
@@ -60,7 +64,7 @@ WARMUP_ORDER = [
     ("jacks", "upper lower full"), ("arm_circles", "upper lower full"), ("cat_cow", "upper lower full"),
     ("tspine", "upper lower full"), ("scap_pushup", "upper full"), ("inchworm", "upper lower full"),
     ("hip_cars", "upper lower full"), ("leg_swings", "upper lower full"), ("9090", "lower"),
-    ("cossack", "lower full"), ("wgs", "upper lower full"), ("deep_squat", "upper lower full"),
+    ("ball_squeeze", "lower full"), ("cossack", "lower full"), ("wgs", "upper lower full"), ("deep_squat", "upper lower full"),
 ]
 
 # What each Kyokushin day mostly trains (A legs, B upper body, C both).
