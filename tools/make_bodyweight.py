@@ -1,4 +1,4 @@
-"""Writes src/data/programs/bodyweight.json: "Karate Bodyweight 4x", karate work with the body's own weight only.
+"""Writes src/data/programs/bodyweight.json: "Karate Bodyweight 4x", bodyweight karate work + one heavy lift a day.
 
 His ask (2026-12-06): Hard Gym made him bulky, the chest gets in the way when the technique needs the elbows
 together, and the arms are stiff. He wants a strong AND flexible body for karate, no dumbbells. His answers: 4 days
@@ -13,8 +13,14 @@ like the other programs (legs: left, chest and back: right).
   A upper strength | B lower + kicks | C upper speed (A's pairs the other way round) | D lower power + hips
   Core: add_core.py (C dead bug / bear, D bear / dead bug). Finishers: add_endurance.py (A fight, B shadow, C Tabata).
 
-Pictures: new ones from tools/draw_bodyweight.py (K_*.webp, S_hang/eagle/biceps/bridge/frog, W_ball_squeeze);
-reused ones renumbered (rebadge.py) as K_<day><n>[v].webp.
+His ask (2026-12-07): every day starts with one heavy gym lift so he keeps his strength: A Bench Press, B Back Squat,
+C Push Press, D Trap-Bar Deadlift, 3 sets of 3-5 with the weight dialog, on top
+of everything else: he does NOT want less mass, only no constant pump and no gym-bro look. Every day got ~15 min
+longer.
+
+Pictures: new ones from tools/draw_bodyweight.py (KD_*.webp, named after the slot each was drawn for: KD_A1 = Archer
+Pull-Ups with corner number 1; S_hang/eagle/biceps/bridge/frog, W_ball_squeeze). Every slot whose number differs gets
+a renumbered copy (rebadge.py) K_<day><n>[v].webp, so a source picture is never overwritten.
 Pipeline: add_variants -> add_hips -> make_hard_gym -> make_karate_power -> make_bodyweight -> add_core.
 
 Usage:  py tools/make_bodyweight.py
@@ -78,12 +84,25 @@ def reuse(src, day, n, sets, reps, rest, variant=False, **extra):
     return {"id": ex_id(day, n, variant), **e}
 
 
-def new(day, n, name, sets, reps, rest, description, focus, variant=False, tag=None, **extra):
+def new(drawn, day, n, name, sets, reps, rest, description, focus, variant=False, tag=None, **extra):
+    """An exercise drawn for this program; its picture is KD_<drawn>.webp."""
     e = {"id": ex_id(day, n, variant), "name": name}
     if tag:
         e["tag"] = tag
-    e.update(sets=sets, reps=reps, restSeconds=rest, image=f"assets/K_{day}{n}{'v' if variant else ''}.webp",
+    e.update(sets=sets, reps=reps, restSeconds=rest, image=picture(f"assets/KD_{drawn}.webp", day, n, variant),
              description=description, focus=focus, **extra)
+    return e
+
+
+HEAVY = set()  # ids of the gym lifts: they keep the weight dialog
+WARM_UP_SETS = " Prieš darbinius setus 2–3 lengvesni įšilimo setai."
+
+
+def heavy(src, day, rest, focus):
+    """One of his gym lifts as the day's first exercise (his ask 2026-12-07): 3 heavy sets, no variant."""
+    e = reuse(src, day, 1, 3, "3–5", rest, focus=focus)
+    e["description"] += WARM_UP_SETS + STOP
+    HEAVY.add(e["id"])
     return e
 
 
@@ -93,28 +112,29 @@ def with_variants(e, *variants):
 
 
 # ---- A: upper body, strength --------------------------------------------------------------------------------------
-A1 = new("A", 1, "Archer Pull-Ups", 3, "3–5 / pusė", 120,
+# A1, A2, ... are the slots the pictures were drawn for (KD_A1, ...); the day lists below set the current slots.
+A1 = new("A1", "A", 2, "Archer Pull-Ups", 3, "3–5 / pusė", 120,
          "Suimk skersinį labai plačiai, apie dvigubą pečių plotį. Trauk krūtinę prie vienos rankos, kita ranka lieka "
          "beveik tiesi ir slysta skersiniu. Lėtai nusileisk, kitą kartą trauk prie kitos rankos. Pečiai žemyn, kūnas "
          "nesisupa. Pradėk dešine (silpnesnė nugaros pusė). Per sunku – tiesią ranką šiek tiek sulenk." + STOP,
          "Nugaros ir rankų jėga be masės: stiprus traukimas, sveiki pečiai, tiesi laikysena.", startSide="right")
-A2 = new("A", 2, "Pike Push-Ups", 3, "6–10", 90,
+A2 = new("A2", "A", 3, "Pike Push-Ups", 3, "6–10", 90,
          "Kojų pirštai ant kėdės, delnai ant grindų kiek plačiau nei pečiai, klubai aukštai, liemuo beveik statmenas. "
          "Lenk alkūnes atgal, ne į šonus, ir leisk galvą žemyn tarp rankų iki pat grindų, tada stumk aukštyn. "
          "Lengviau – kojos ant grindų." + STOP,
          "Pečių jėga be krūtinės: rankos ir gynyba ilgiau laikosi aukštai, krūtinė neauga.")
-A2v = new("A", 2, "Wall Handstand Hold", 3, "30 s", 75,
+A2v = new("A2v", "A", 3, "Wall Handstand Hold", 3, "30 s", 75,
           "Nugara į sieną, delnai ant grindų 15–20 cm nuo jos. Mostu užmesk kojas, kulnai lengvai atremti į sieną. "
           "Rankos tiesios, ausys tarp rankų, pilvas ir sėdmenys įtempti, nugara neišlinkusi. Stumk grindis nuo savęs. "
           "Lipk žemyn ramiai, po vieną koją.",
           "Pečių jėga ir atvėrimas: rankos laisviau kyla virš galvos, tvirtas korpusas.",
           variant=True, tag="prie sienos", seconds=30)
-A3 = new("A", 3, "Archer Push-Ups", 3, "5–8 / pusė", 90,
+A3 = new("A3", "A", 4, "Archer Push-Ups", 3, "5–8 / pusė", 90,
          "Delnai labai plačiai, pirštai šiek tiek į šonus. Leiskis prie vienos rankos, kita lieka tiesi: krūtinė "
          "nusileidžia prie sulenktos rankos delno, tada stumk aukštyn, kitą kartą į kitą pusę. Kūnas tiesus kaip "
          "lenta. Pradėk dešine (silpnesnė krūtinė)." + STOP,
          "Stūmimo jėga mažai kartojimų: tvirtas smūgis be krūtinės masės.", startSide="right")
-A4 = new("A", 4, "Band Face Pull", 3, "15", 45,
+A4 = new("A4", "A", 5, "Band Face Pull", 3, "15", 45,
          "Guma pritvirtinta prie skersinio ar durų veido aukštyje. Laikyk galus, žingsnis atgal, rankos tiesios. Trauk "
          "gumą prie veido: alkūnės aukštai ir į šonus, rankos baigia prie ausų, mentės suspaustos. 2 s palaikyk, "
          "lėtai grąžink.",
@@ -122,73 +142,77 @@ A4 = new("A", 4, "Band Face Pull", 3, "15", 45,
 EXPLOSIVE_PUSH = "Kuo greičiau atsispirk, delnai atsiplėšia nuo žemės. Ne iki nesėkmės: kai greitis krenta, baik."
 
 A = [
-    with_variants(A1, reuse(EXPLOSIVE_PULL, "A", 1, 3, "4–6", 120, True)),
+    heavy("B2", "A", 150, "Išlaiko stūmimo jėgą: sunku, bet mažai kartojimų – jėga lieka, raumuo neužsipumpuoja."),
+    with_variants(A1, reuse(EXPLOSIVE_PULL, "A", 2, 3, "4–6", 120, True)),
     with_variants(A2, A2v),
-    with_variants(A3, reuse("B6", "A", 3, 3, "5–6", 90, True, focus=EXPLOSIVE_PUSH)),
-    with_variants(A4, reuse("B7v", "A", 4, 3, "20", 45, True)),
+    with_variants(A3, reuse("B6", "A", 4, 3, "5–6", 90, True, focus=EXPLOSIVE_PUSH)),
+    with_variants(A4, reuse("B7v", "A", 5, 3, "20", 45, True)),
 ]
 
 # ---- B: lower body, strength + kicks ------------------------------------------------------------------------------
-B1 = new("B", 1, "Pistol Squat", 3, "4–6 / koja", 90,
+B1 = new("B1", "B", 2, "Pistol Squat", 3, "4–6 / koja", 90,
          "Stovėk ant vienos kojos, kitą kelk į priekį, rankos pirmyn. Lėtai leiskis iki galo, kulnas prie žemės, kelis "
          "virš pėdos pirštų, laisva koja tiesi priekyje. Kilk stumdamas per kulną. Per sunku – leiskis ant kėdės "
          "krašto ir atsistok be rankų. Pradėk kaire (silpnesnė)." + STOP,
          "Vienos kojos jėga ir pusiausvyra: tvirta atraminė koja spiriant.", startSide="left")
-B1v = new("B", 1, "Shrimp Squat", 3, "4–6 / koja", 90,
+B1v = new("B1v", "B", 2, "Shrimp Squat", 3, "4–6 / koja", 90,
           "Stovėk ant vienos kojos, kitą sulenk atgal ir ranka laikyk už pėdos, laisva ranka pirmyn. Lėtai leiskis ant "
           "atraminės kojos, kol galinis kelias lengvai paliečia žemę (padėk ką nors minkšto), ir atsistok. Pradėk "
           "kaire." + STOP,
           "Vienos kojos jėga ir šlaunies priekio tempimas vienu metu.",
           variant=True, tag="koja už nugaros", startSide="left")
-B2 = new("B", 2, "Nordic Curl", 3, "4–6", 120,
+B2 = new("B2", "B", 3, "Nordic Curl", 3, "4–6", 120,
          "Atsiklaupk ant minkšto, kulnus užkišk po sofa ar lova. Kūnas tiesus nuo kelių iki galvos, sėdmenys įtempti. "
          "Leiskis į priekį lėtai, per 4–5 s, kiek gali nesulenkęs klubų, rankomis sugauk kritimą prie grindų ir "
          "atsistumk atgal. Kas kartą stenkis sustoti vis žemiau.",
          "Šlaunų galas: greitesni ir saugesni spyriai, mažiau patempimų.")
 
 B = [
+    heavy("A2", "B", 150, "Išlaiko kojų jėgą: tvirta stovėsena ir galingi spyriai."),
     with_variants(B1, B1v),
-    with_variants(B2, reuse("GD3", "B", 2, 3, "10–12 / koja", 60, True)),
-    with_variants(reuse("B10v", "B", 3, 3, "5 / koja", 45), reuse("A10v", "B", 3, 3, "6 / pusė", 45, True)),
-    with_variants(reuse("B10", "B", 4, 3, "15 s / koja", 45), reuse("PA5", "B", 4, 3, "6 / koja", 60, True)),
+    with_variants(B2, reuse("GD3", "B", 3, 3, "10–12 / koja", 60, True)),
+    with_variants(reuse("B10v", "B", 4, 3, "5 / koja", 45), reuse("A10v", "B", 4, 3, "6 / pusė", 45, True)),
+    with_variants(reuse("B10", "B", 5, 3, "15 s / koja", 45), reuse("PA5", "B", 5, 3, "6 / koja", 60, True)),
 ]
 
 # ---- C: upper body, speed (A's pairs the other way round) + core --------------------------------------------------
-C4 = new("C", 4, "Hanging L-Sit", 4, "15–20 s", 60,
+C4 = new("C4", "C", 5, "Hanging L-Sit", 4, "15–20 s", 60,
          "Kabėk ant skersinio, pečiai įtempti, ne prie ausų. Tiesias kojas kelk į priekį iki horizontalės ir laikyk, "
          "kojos kartu, pirštai ištiesti. Per sunku – laikyk sulenktus kelius prie krūtinės.",
          "Presas ir klubų lenkiamieji: aukštesni keliai ir spyriai, tvirtas korpusas smūgiui.", seconds=20)
-C4v = new("C", 4, "Hollow Body Hold", 4, "30 s", 45,
+C4v = new("C4v", "C", 5, "Hollow Body Hold", 4, "30 s", 45,
           "Gulėk ant nugaros, juosmuo prispaustas prie grindų. Pakelk pečius, ištiestas rankas už galvos ir tiesias "
           "kojas 20–30 cm nuo grindų ir laikyk. Juosmuo kyla – kelk kojas aukščiau arba sulenk kelius.",
           "Viso korpuso įtampa kaip per kime: kūnas vienas blokas smūgiuojant ir gaunant smūgius.",
           variant=True, tag="ant grindų", seconds=30)
 
 C = [
-    with_variants(reuse(EXPLOSIVE_PULL, "C", 1, 3, "4–6", 120), reuse(A1, "C", 1, 3, "3–5 / pusė", 120, True)),
-    with_variants(reuse("B6", "C", 2, 3, "5–6", 90, focus=EXPLOSIVE_PUSH), reuse(A3, "C", 2, 3, "5–8 / pusė", 90, True)),
-    with_variants(reuse(A2v, "C", 3, 3, "30 s", 75), reuse(A2, "C", 3, 3, "6–10", 90, True)),
+    heavy("C3", "C", 120, "Jėga iš kojų per korpusą į rankas virš galvos, kaip smūgyje: stiprūs pečiai."),
+    with_variants(reuse(EXPLOSIVE_PULL, "C", 2, 3, "4–6", 120), reuse(A1, "C", 2, 3, "3–5 / pusė", 120, True)),
+    with_variants(reuse("B6", "C", 3, 3, "5–6", 90, focus=EXPLOSIVE_PUSH), reuse(A3, "C", 3, 3, "5–8 / pusė", 90, True)),
+    with_variants(reuse(A2v, "C", 4, 3, "30 s", 75), reuse(A2, "C", 4, 3, "6–10", 90, True)),
     with_variants(C4, C4v),
 ]
 
 # ---- D: lower body, power + hips ------------------------------------------------------------------------------------
 SQUEEZE = [{"label": "Spausk iš visų jėgų", "seconds": 5}, {"label": "Atleisk", "seconds": 5}] * 6
-D2v = new("D", 2, "Ball Squeeze", 3, "60 s", 45,
+D2v = new("D2v", "D", 3, "Ball Squeeze", 3, "60 s", 45,
           "Gulėk ant nugaros, keliai sulenkti, pėdos ant grindų, tarp kelių minkštas kamuolys ar sulankstyta pagalvė. "
           "Laikmatis veda: pyptelėjus 5 s spausk keliais iš visų jėgų, kitas pyptelėjimas – 5 s atleisk. Juosmuo prie "
           "grindų, kvapo nesulaikyk.",
           "Kirkšnis ir šlaunų vidus: saugo spiriant, tvirtesnė sanchin ir kiba dachi.",
           variant=True, tag="kamuolys tarp kelių", seconds=60, segments=SQUEEZE)
-D3 = new("D", 3, "Cossack Squat (savo svoriu)", 3, "6 / pusė", 60,
+D3 = new("D3", "D", 4, "Cossack Squat (savo svoriu)", 3, "6 / pusė", 60,
          "Plačiai išsižergk, pėdos šiek tiek į šonus. Lėtai leiskis ant vienos kojos iki galo, kulnas prie žemės, kita "
          "koja tiesi, pirštai į viršų. Krūtinė aukštai, rankos priekyje. Pakilk ir pereik į kitą pusę. Pradėk kaire.",
          "Pritraukiamieji ir klubai: gilesnė stovėsena, lankstesni klubai spyriams.", startSide="left")
 
 D = [
-    with_variants(reuse("A5v", "D", 1, 3, "5 / koja", 90), reuse("PA3", "D", 1, 3, "4 / koja", 75, True)),
-    with_variants(reuse("A10", "D", 2, 3, "25 s / pusė", 45, seconds=25, startSide="left"), D2v),
-    with_variants(D3, reuse("C10v", "D", 3, 3, "45 s", 45, True)),
-    with_variants(reuse("GD9", "D", 4, 3, "20 + 20 s / koja", 45), reuse("GD9v", "D", 4, 3, "5 + 5 / koja", 45, True)),
+    heavy("C2", "D", 150, "Išlaiko visos nugaros ir kojų jėgą: tvirtas pagrindas kiekvienam judesiui."),
+    with_variants(reuse("A5v", "D", 2, 3, "5 / koja", 90), reuse("PA3", "D", 2, 3, "4 / koja", 75, True)),
+    with_variants(reuse("A10", "D", 3, 3, "25 s / pusė", 45, seconds=25, startSide="left"), D2v),
+    with_variants(D3, reuse("C10v", "D", 4, 3, "45 s", 45, True)),
+    with_variants(reuse("GD9", "D", 5, 3, "20 + 20 s / koja", 45), reuse("GD9v", "D", 5, 3, "5 + 5 / koja", 45, True)),
 ]
 
 # ---- Stretches: upper days chest, shoulders, arms; lower days hips and splits -------------------------------------
@@ -242,8 +266,9 @@ def stretches(plan):
 program = {
     "id": "bodyweight",
     "programName": "Karate Bodyweight 4x",
-    "focus": "Savo kūnu: jėga be masės + lankstumas, 4 d./sav.",
-    "goal": "Tik savo kūnu (skersinis, guma, kamuolys): 4 dienos po ~55–60 min. Jėga be masės: sunkios versijos ir "
+    "focus": "Savo kūnu + 1 sunkus pratimas: jėga be masės + lankstumas, 4 d./sav.",
+    "goal": "Savo kūnu (skersinis, guma, kamuolys) + vienas sunkus štangos pratimas dienos pradžioje, kad neprarastum "
+            "jėgos: 3 sunkūs setai po 3–5. 4 dienos po ~70 min. Jėga be masės: sunkios versijos ir "
             "mažai kartojimų, setą baik 1–2 kartojimais prieš nesėkmę, traukimo daugiau nei stūmimo. Kiekvienos "
             "dienos gale tempimas: viršaus dienomis krūtinė, pečiai ir rankos, kad alkūnės lengviau susieitų, kojų "
             "dienomis klubai ir špagatas. Silpnesnė pusė pirma ir gauna papildomą setą.",
@@ -264,7 +289,8 @@ def main():
     for day in program["days"]:
         for e in day["exercises"]:
             for v in [e] + e.get("variants", []):
-                v["noWeight"] = True
+                if v["id"] not in HEAVY:
+                    v["noWeight"] = True
                 if v.get("startSide") and not v.get("bonusSets"):
                     v["sets"] = v["sets"] + BONUS_SETS
                     v["bonusSets"] = BONUS_SETS

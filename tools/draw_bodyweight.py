@@ -1,8 +1,8 @@
 """Bodyweight exercise pictures (2026-12-06):
-- two panels with the day colour and number: public/assets/K_<day><n>[v].webp
+- two panels with the day colour and number: public/assets/KD_<day><n>[v].webp (make_bodyweight.py renumbers copies)
 - the warm-up W_ball_squeeze.webp and the cool-down stretches S_hang, S_eagle, S_biceps, S_bridge, S_frog (one panel)
 
-Usage:  py tools/draw_bodyweight.py [name ...]     (no names = all; a name is the file name without .webp, e.g. K_A1 S_hang)
+Usage:  py tools/draw_bodyweight.py [name ...]     (no names = all; a name is the file name without .webp, e.g. KD_A1 S_hang)
 
 Nothing imports this module (draw_more and draw_stretches once had a circular import).
 """
@@ -83,7 +83,7 @@ def k_a1():
             pic.arrow((46, 196), (34, 158), (42, 122), acc)
         pic.caption("2 · Trauki prie vienos rankos" if i else "1 · Platus suėmimas")
     pic.badge(1)
-    pic.save("K_A1.webp")
+    pic.save("KD_A1.webp")
 
 
 def pike_joints(down):
@@ -122,7 +122,7 @@ def k_a2():
             pic.arrow((h[0] - 26, h[1] - 46), (h[0] - 36, h[1] - 22), (h[0] - 22, h[1] - 4), acc)
         pic.caption("2 · Galva tarp rankų žemyn" if i else "1 · Kojos ant kėdės")
     pic.badge(2)
-    pic.save("K_A2.webp")
+    pic.save("KD_A2.webp")
 
 
 def k_a2v():
@@ -166,7 +166,7 @@ def k_a2v():
             pic.path([a, b], acc, 2.4, dashed=True)
         pic.caption("2 · Laikyk, kūnas tiesus" if i else "1 · Rankos 20 cm nuo sienos")
     pic.badge(2)
-    pic.save("K_A2v.webp")
+    pic.save("KD_A2v.webp")
 
 
 def k_a3():
@@ -194,7 +194,7 @@ def k_a3():
             pic.label("IŠ PRIEKIO")
         pic.caption("2 · Žemyn prie vienos rankos" if i else "1 · Rankos labai plačiai")
     pic.badge(3)
-    pic.save("K_A3.webp")
+    pic.save("KD_A3.webp")
 
 
 def face_pull_joints(pulled):
@@ -225,7 +225,7 @@ def k_a4():
             pic.arrow((e[0] - 10, e[1] - 24), (e[0] + 4, e[1] - 32), (e[0] + 22, e[1] - 20), acc)
         pic.caption("2 · Trauk prie veido" if i else "1 · Guma veido aukštyje")
     pic.badge(4)
-    pic.save("K_A4.webp")
+    pic.save("KD_A4.webp")
 
 
 # ------------------------------------------------------------------ B day
@@ -273,7 +273,7 @@ def k_b1():
             pic.arrow((h[0] + 22, h[1] - 70), (h[0] + 32, h[1] - 42), (h[0] + 22, h[1] - 14), acc)
         pic.caption("2 · Žemyn, kita koja tiesi" if i else "1 · Ant vienos kojos")
     pic.badge(1)
-    pic.save("K_B1.webp")
+    pic.save("KD_B1.webp")
 
 
 def shrimp_joints(down):
@@ -312,7 +312,7 @@ def k_b1v():
             pic.arrow((k[0] + 28, k[1] - 46), (k[0] + 36, k[1] - 22), (k[0] + 22, k[1] - 4), acc)
         pic.caption("2 · Kelias liečia žemę" if i else "1 · Laikai pėdą už nugaros")
     pic.badge(1)
-    pic.save("K_B1v.webp")
+    pic.save("KD_B1v.webp")
 
 
 def nordic_joints(lean):
@@ -350,7 +350,7 @@ def k_b2():
             pic.arrow(go(kn, 98, 140), go(kn, 116, 147.2), go(kn, 134, 140), acc)
         pic.caption("2 · Lėtai žemyn, kūnas tiesus" if i else "1 · Kulnai po sofa")
     pic.badge(2)
-    pic.save("K_B2.webp")
+    pic.save("KD_B2.webp")
 
 
 # ------------------------------------------------------------------ C day
@@ -393,7 +393,7 @@ def k_c4():
             pic.arrow((a[0] + 4, a[1] + 70), (a[0] - 12, a[1] + 40), (a[0] - 2, a[1] + 14), acc)
         pic.caption("2 · Kojos tiesios į priekį" if i else "1 · Kabai, pečiai įtempti")
     pic.badge(4)
-    pic.save("K_C4.webp")
+    pic.save("KD_C4.webp")
 
 
 def hollow_joints(straight):
@@ -428,7 +428,7 @@ def k_c4v():
         side_figure(pic, hollow_joints(i == 1))
         pic.caption("2 · Rankos ir kojos tiesios" if i else "1 · Lengviau: keliai sulenkti")
     pic.badge(4)
-    pic.save("K_C4v.webp")
+    pic.save("KD_C4v.webp")
 
 
 # ------------------------------------------------------------------ D day
@@ -472,7 +472,7 @@ def k_d2v():
         squeeze(pic, j, i == 1, acc)
         pic.caption("2 · Spausk 5 s iš visų jėgų" if i else "1 · Kamuolys tarp kelių")
     pic.badge(2)
-    pic.save("K_D2v.webp")
+    pic.save("KD_D2v.webp")
 
 
 def w_ball_squeeze():
@@ -498,7 +498,7 @@ def k_d3():
             pic.arrow((CX + 58, 172), (CX + 2, 140), (CX - 56, 168), acc)
         pic.caption("2 · Pereini į kitą pusę" if i else "1 · Ant kairės, dešinė tiesi")
     pic.badge(3)
-    pic.save("K_D3.webp")
+    pic.save("KD_D3.webp")
 
 
 # ------------------------------------------------------------------ cool-down stretches (one pose, TEMPIMAS chip)
@@ -598,8 +598,8 @@ def s_frog():
     ds.finish(pic, "Keliai plačiai, klubai atgal", "frog")
 
 
-ALL = {"K_A1": k_a1, "K_A2": k_a2, "K_A2v": k_a2v, "K_A3": k_a3, "K_A4": k_a4, "K_B1": k_b1, "K_B1v": k_b1v, "K_B2": k_b2,
-       "K_C4": k_c4, "K_C4v": k_c4v, "K_D2v": k_d2v, "W_ball_squeeze": w_ball_squeeze, "K_D3": k_d3,
+ALL = {"KD_A1": k_a1, "KD_A2": k_a2, "KD_A2v": k_a2v, "KD_A3": k_a3, "KD_A4": k_a4, "KD_B1": k_b1, "KD_B1v": k_b1v, "KD_B2": k_b2,
+       "KD_C4": k_c4, "KD_C4v": k_c4v, "KD_D2v": k_d2v, "W_ball_squeeze": w_ball_squeeze, "KD_D3": k_d3,
        "S_hang": s_hang, "S_eagle": s_eagle, "S_biceps": s_biceps, "S_bridge": s_bridge, "S_frog": s_frog}
 
 if __name__ == "__main__":

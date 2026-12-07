@@ -1,8 +1,8 @@
 {
   "id": "bodyweight",
   "programName": "Karate Bodyweight 4x",
-  "focus": "Savo kūnu: jėga be masės + lankstumas, 4 d./sav.",
-  "goal": "Tik savo kūnu (skersinis, guma, kamuolys): 4 dienos po ~55–60 min. Jėga be masės: sunkios versijos ir mažai kartojimų, setą baik 1–2 kartojimais prieš nesėkmę, traukimo daugiau nei stūmimo. Kiekvienos dienos gale tempimas: viršaus dienomis krūtinė, pečiai ir rankos, kad alkūnės lengviau susieitų, kojų dienomis klubai ir špagatas. Silpnesnė pusė pirma ir gauna papildomą setą. Ištvermė pabaigoje: A – kovos simuliacija 3 + 2 + 2 + 2 min šešėliu su burpiais, B – šešėlio serijos rankoms, C – šuolių intervalai. D be jų, ten ilgesnis tempimas.",
+  "focus": "Savo kūnu + 1 sunkus pratimas: jėga be masės + lankstumas, 4 d./sav.",
+  "goal": "Savo kūnu (skersinis, guma, kamuolys) + vienas sunkus štangos pratimas dienos pradžioje, kad neprarastum jėgos: 3 sunkūs setai po 3–5. 4 dienos po ~70 min. Jėga be masės: sunkios versijos ir mažai kartojimų, setą baik 1–2 kartojimais prieš nesėkmę, traukimo daugiau nei stūmimo. Kiekvienos dienos gale tempimas: viršaus dienomis krūtinė, pečiai ir rankos, kad alkūnės lengviau susieitų, kojų dienomis klubai ir špagatas. Silpnesnė pusė pirma ir gauna papildomą setą. Ištvermė pabaigoje: A – kovos simuliacija 3 + 2 + 2 + 2 min šešėliu su burpiais, B – šešėlio serijos rankoms, C – šuolių intervalai. D be jų, ten ilgesnis tempimas.",
   "days": [
     {
       "id": "A",
@@ -103,19 +103,29 @@
       "exercises": [
         {
           "id": "KA1",
+          "name": "Bench Press",
+          "image": "assets/K_A1.webp",
+          "description": "Pėdos tvirtai ant žemės, mentes pritrauk. Nuleisk štangą iki krūtinės ir išspausk aukštyn kontroliuotai. Prieš darbinius setus 2–3 lengvesni įšilimo setai. Setą baik 1–2 kartojimais prieš nesėkmę: jėga, ne masė.",
+          "focus": "Išlaiko stūmimo jėgą: sunku, bet mažai kartojimų – jėga lieka, raumuo neužsipumpuoja.",
+          "sets": 3,
+          "reps": "3–5",
+          "restSeconds": 150
+        },
+        {
+          "id": "KA2",
           "name": "Archer Pull-Ups",
           "sets": 4,
           "reps": "3–5 / pusė",
           "restSeconds": 120,
-          "image": "assets/K_A1.webp",
+          "image": "assets/K_A2.webp",
           "description": "Suimk skersinį labai plačiai, apie dvigubą pečių plotį. Trauk krūtinę prie vienos rankos, kita ranka lieka beveik tiesi ir slysta skersiniu. Lėtai nusileisk, kitą kartą trauk prie kitos rankos. Pečiai žemyn, kūnas nesisupa. Pradėk dešine (silpnesnė nugaros pusė). Per sunku – tiesią ranką šiek tiek sulenk. Setą baik 1–2 kartojimais prieš nesėkmę: jėga, ne masė.",
           "focus": "Nugaros ir rankų jėga be masės: stiprus traukimas, sveiki pečiai, tiesi laikysena.",
           "startSide": "right",
           "variants": [
             {
-              "id": "KA1v",
+              "id": "KA2v",
               "name": "Explosive Pull-Ups",
-              "image": "assets/K_A1v.webp",
+              "image": "assets/K_A2v.webp",
               "description": "Iš kabėjimo trauk sprogstamai, kuo greičiau smakras virš skersinio, nuleisk lėtai. Be svorio, greitis svarbiau.",
               "focus": "Greita nugara: subalansuoja smūgius ir greičiau grąžina ranką.",
               "sets": 3,
@@ -128,23 +138,23 @@
           "bonusSets": 1
         },
         {
-          "id": "KA2",
+          "id": "KA3",
           "name": "Pike Push-Ups",
           "sets": 3,
           "reps": "6–10",
           "restSeconds": 90,
-          "image": "assets/K_A2.webp",
+          "image": "assets/K_A3.webp",
           "description": "Kojų pirštai ant kėdės, delnai ant grindų kiek plačiau nei pečiai, klubai aukštai, liemuo beveik statmenas. Lenk alkūnes atgal, ne į šonus, ir leisk galvą žemyn tarp rankų iki pat grindų, tada stumk aukštyn. Lengviau – kojos ant grindų. Setą baik 1–2 kartojimais prieš nesėkmę: jėga, ne masė.",
           "focus": "Pečių jėga be krūtinės: rankos ir gynyba ilgiau laikosi aukštai, krūtinė neauga.",
           "variants": [
             {
-              "id": "KA2v",
+              "id": "KA3v",
               "name": "Wall Handstand Hold",
               "tag": "prie sienos",
               "sets": 3,
               "reps": "30 s",
               "restSeconds": 75,
-              "image": "assets/K_A2v.webp",
+              "image": "assets/K_A3v.webp",
               "description": "Nugara į sieną, delnai ant grindų 15–20 cm nuo jos. Mostu užmesk kojas, kulnai lengvai atremti į sieną. Rankos tiesios, ausys tarp rankų, pilvas ir sėdmenys įtempti, nugara neišlinkusi. Stumk grindis nuo savęs. Lipk žemyn ramiai, po vieną koją.",
               "focus": "Pečių jėga ir atvėrimas: rankos laisviau kyla virš galvos, tvirtas korpusas.",
               "seconds": 30,
@@ -154,20 +164,20 @@
           "noWeight": true
         },
         {
-          "id": "KA3",
+          "id": "KA4",
           "name": "Archer Push-Ups",
           "sets": 4,
           "reps": "5–8 / pusė",
           "restSeconds": 90,
-          "image": "assets/K_A3.webp",
+          "image": "assets/K_A4.webp",
           "description": "Delnai labai plačiai, pirštai šiek tiek į šonus. Leiskis prie vienos rankos, kita lieka tiesi: krūtinė nusileidžia prie sulenktos rankos delno, tada stumk aukštyn, kitą kartą į kitą pusę. Kūnas tiesus kaip lenta. Pradėk dešine (silpnesnė krūtinė). Setą baik 1–2 kartojimais prieš nesėkmę: jėga, ne masė.",
           "focus": "Stūmimo jėga mažai kartojimų: tvirtas smūgis be krūtinės masės.",
           "startSide": "right",
           "variants": [
             {
-              "id": "KA3v",
+              "id": "KA4v",
               "name": "Explosive Push-Ups",
-              "image": "assets/K_A3v.webp",
+              "image": "assets/K_A4v.webp",
               "description": "Leiskis į atsispaudimą ir tada stipriai stumkis nuo grindų taip, kad rankos atsiplėštų.",
               "focus": "Kuo greičiau atsispirk, delnai atsiplėšia nuo žemės. Ne iki nesėkmės: kai greitis krenta, baik.",
               "sets": 3,
@@ -180,20 +190,20 @@
           "bonusSets": 1
         },
         {
-          "id": "KA4",
+          "id": "KA5",
           "name": "Band Face Pull",
           "sets": 3,
           "reps": "15",
           "restSeconds": 45,
-          "image": "assets/K_A4.webp",
+          "image": "assets/K_A5.webp",
           "description": "Guma pritvirtinta prie skersinio ar durų veido aukštyje. Laikyk galus, žingsnis atgal, rankos tiesios. Trauk gumą prie veido: alkūnės aukštai ir į šonus, rankos baigia prie ausų, mentės suspaustos. 2 s palaikyk, lėtai grąžink.",
           "focus": "Pečių galas ir mentės: pečiai atgal ir sveiki, krūtinė nebetraukia jų į priekį.",
           "variants": [
             {
-              "id": "KA4v",
+              "id": "KA5v",
               "name": "Band Pull-Apart",
               "tag": "su guma",
-              "image": "assets/K_A4v.webp",
+              "image": "assets/K_A5v.webp",
               "description": "Ištiestomis rankomis laikyk gumą priešais krūtinę. Tempk ją į šonus, kol guma paliečia krūtinę, suspausk mentes ir lėtai grąžink.",
               "focus": "Galinė delta ir mentės.",
               "sets": 3,
@@ -205,12 +215,12 @@
           "noWeight": true
         },
         {
-          "id": "KA5",
+          "id": "KA6",
           "name": "Kova: pagrindinis laikas",
           "sets": 1,
           "reps": "3 min + burpiai",
           "restSeconds": 25,
-          "image": "assets/K_A5.webp",
+          "image": "assets/K_A6.webp",
           "description": "Kovos simuliacija pagal tavo kovos eigą (jei yra maišas – ant maišo). Laikmatis pats rodo, ką daryti, ir pypteli, kai keičiasi: 1-a minutė – pavieniai smūgiai, 10 s burpių max greičiu, 2-a minutė – serijos po 3–4, vėl 10 s burpių, 3-ia minutė – serijos po 5–6, paskutinės 30 s – be sustojimo, max jėga ir greitis, ir dar 10 s burpių. Po burpio iškart atgal į stovėseną. Tarp serijų rankos visada gynyboje, iškvėpk su kiekvienu smūgiu, pečiai atpalaiduoti. Po pagrindinio laiko – pratęsimai, kaip tavo kovose.",
           "focus": "Ištvermė: kovos tempas, net kai kvėpavimas jau dažnas.",
           "seconds": 210,
@@ -247,13 +257,13 @@
           ],
           "variants": [
             {
-              "id": "KA5v",
+              "id": "KA6v",
               "name": "Kova su kelių smūgiais",
               "tag": "keliai",
               "sets": 1,
               "reps": "3 min + keliai",
               "restSeconds": 25,
-              "image": "assets/K_A5v.webp",
+              "image": "assets/K_A6v.webp",
               "description": "Ta pati kovos eiga, bet vietoj burpių – 10 s kelių smūgių pakaitomis max greičiu, rankos gynyboje. Tarp serijų nuolat judi ant pirštų, kad kovos tempą išlaikytų ir kojos. Tarp serijų rankos visada gynyboje, iškvėpk su kiekvienu smūgiu, pečiai atpalaiduoti.",
               "focus": "Ištvermė: kojos neapsunksta per kovą.",
               "seconds": 210,
@@ -292,12 +302,12 @@
           ]
         },
         {
-          "id": "KA6",
+          "id": "KA7",
           "name": "Kova: pratęsimai",
           "sets": 3,
           "reps": "2 min + burpiai",
           "restSeconds": 25,
-          "image": "assets/K_A6.webp",
+          "image": "assets/K_A7.webp",
           "description": "Iškart po pagrindinio laiko: pratęsimai po 2 min, prieš kiekvieną 30 s pauzė, kaip laukiant teisėjų sprendimo. Laikmatis rodo eigą: 1-a minutė – serijos po 3–4, 10 s burpių, 2-a minutė – serijos po 5–6, paskutinės 30 s – be sustojimo, ir dar 10 s burpių. Tarp serijų rankos visada gynyboje, iškvėpk su kiekvienu smūgiu, pečiai atpalaiduoti. Ilgiausia kova: 3 + 2 + 2 + 2 = 9 min. Pradžioje tai žiauriai sunku – normalu. Jei krenta smūgių kokybė, pailgink poilsį prieš pratęsimus iki 60 s ir kas savaitę trumpink: 45 s, 30 s, vėliau 15 s.",
           "focus": "Ištvermė: jėgų užtenka ir pratęsimams, iki 9 min.",
           "seconds": 140,
@@ -326,13 +336,13 @@
           ],
           "variants": [
             {
-              "id": "KA6v",
+              "id": "KA7v",
               "name": "Pratęsimai su kelių smūgiais",
               "tag": "keliai",
               "sets": 3,
               "reps": "2 min + keliai",
               "restSeconds": 25,
-              "image": "assets/K_A6v.webp",
+              "image": "assets/K_A7v.webp",
               "description": "Pratęsimai po 2 min su 30 s pauze, ta pati eiga, bet vietoj burpių – 10 s kelių smūgių pakaitomis max greičiu. Tarp serijų nuolat judi ant pirštų. Pradžioje tai žiauriai sunku – normalu. Jei krenta smūgių kokybė, pailgink poilsį prieš pratęsimus iki 60 s ir kas savaitę trumpink: 45 s, 30 s, vėliau 15 s.",
               "focus": "Ištvermė: jėgų užtenka ir pratęsimams, iki 9 min.",
               "seconds": 140,
@@ -564,23 +574,33 @@
       "exercises": [
         {
           "id": "KB1",
+          "name": "Back Squat",
+          "image": "assets/K_B1.webp",
+          "description": "Štanga ant viršutinės nugaros. Leiskis žemyn su stabilia nugara ir stokis aukštyn per visą pėdą. Prieš darbinius setus 2–3 lengvesni įšilimo setai. Setą baik 1–2 kartojimais prieš nesėkmę: jėga, ne masė.",
+          "focus": "Išlaiko kojų jėgą: tvirta stovėsena ir galingi spyriai.",
+          "sets": 3,
+          "reps": "3–5",
+          "restSeconds": 150
+        },
+        {
+          "id": "KB2",
           "name": "Pistol Squat",
           "sets": 4,
           "reps": "4–6 / koja",
           "restSeconds": 90,
-          "image": "assets/K_B1.webp",
+          "image": "assets/K_B2.webp",
           "description": "Stovėk ant vienos kojos, kitą kelk į priekį, rankos pirmyn. Lėtai leiskis iki galo, kulnas prie žemės, kelis virš pėdos pirštų, laisva koja tiesi priekyje. Kilk stumdamas per kulną. Per sunku – leiskis ant kėdės krašto ir atsistok be rankų. Pradėk kaire (silpnesnė). Setą baik 1–2 kartojimais prieš nesėkmę: jėga, ne masė.",
           "focus": "Vienos kojos jėga ir pusiausvyra: tvirta atraminė koja spiriant.",
           "startSide": "left",
           "variants": [
             {
-              "id": "KB1v",
+              "id": "KB2v",
               "name": "Shrimp Squat",
               "tag": "koja už nugaros",
               "sets": 4,
               "reps": "4–6 / koja",
               "restSeconds": 90,
-              "image": "assets/K_B1v.webp",
+              "image": "assets/K_B2v.webp",
               "description": "Stovėk ant vienos kojos, kitą sulenk atgal ir ranka laikyk už pėdos, laisva ranka pirmyn. Lėtai leiskis ant atraminės kojos, kol galinis kelias lengvai paliečia žemę (padėk ką nors minkšto), ir atsistok. Pradėk kaire. Setą baik 1–2 kartojimais prieš nesėkmę: jėga, ne masė.",
               "focus": "Vienos kojos jėga ir šlaunies priekio tempimas vienu metu.",
               "startSide": "left",
@@ -592,19 +612,19 @@
           "bonusSets": 1
         },
         {
-          "id": "KB2",
+          "id": "KB3",
           "name": "Nordic Curl",
           "sets": 3,
           "reps": "4–6",
           "restSeconds": 120,
-          "image": "assets/K_B2.webp",
+          "image": "assets/K_B3.webp",
           "description": "Atsiklaupk ant minkšto, kulnus užkišk po sofa ar lova. Kūnas tiesus nuo kelių iki galvos, sėdmenys įtempti. Leiskis į priekį lėtai, per 4–5 s, kiek gali nesulenkęs klubų, rankomis sugauk kritimą prie grindų ir atsistumk atgal. Kas kartą stenkis sustoti vis žemiau.",
           "focus": "Šlaunų galas: greitesni ir saugesni spyriai, mažiau patempimų.",
           "variants": [
             {
-              "id": "KB2v",
+              "id": "KB3v",
               "name": "Single-Leg Glute Bridge",
-              "image": "assets/K_B2v.webp",
+              "image": "assets/G_D3.webp",
               "description": "Gulėk ant nugaros, vienos kojos pėda ant grindų arti sėdmenų, kita koja ištiesta. Remdamasis kulnu kelk klubus, kol kūnas tiesus nuo pečių iki kelio, viršuje 1–2 s suspausk sėdmenį ir lėtai nuleisk. Per lengva: hantelis ant klubo arba 3 s pauzė viršuje.",
               "focus": "Sėdmenys ir klubo tiesimas spyriams, kiekviena koja atskirai.",
               "startSide": "left",
@@ -618,10 +638,10 @@
           "noWeight": true
         },
         {
-          "id": "KB3",
+          "id": "KB4",
           "name": "Hip Airplane",
           "startSide": "left",
-          "image": "assets/K_B3.webp",
+          "image": "assets/K_B4.webp",
           "description": "Stovėk ant vienos kojos, pasilenk kaip vienos kojos RDL, kita koja tiesi atgal, rankos į šonus. Lėtai suk klubus į išorę (laisvos kojos pusė kyla), tada į vidų, kol dubuo lygus. Kelis nejuda.",
           "focus": "Klubo rotacija ir pusiausvyra: sėdmuo valdo kelį.",
           "sets": 4,
@@ -629,11 +649,11 @@
           "restSeconds": 45,
           "variants": [
             {
-              "id": "KB3v",
+              "id": "KB4v",
               "name": "90/90 Hip Lift",
               "tag": "kūno svoris",
               "startSide": "left",
-              "image": "assets/K_B3v.webp",
+              "image": "assets/K_B4v.webp",
               "description": "Sėsk ant grindų, abu keliai sulenkti 90°: viena koja priekyje, kita šone. Įtempk sėdmenis ir kelk užpakalį nuo žemės, keliai lieka ant grindų. Pauzė viršuje, lėtai žemyn. Jei nepavyksta pakelti: atsiremk rankomis už nugaros ir kelk tiek, kiek gali, arba tik įtempk sėdmenį 5 s.",
               "focus": "Klubo rotacija su jėga: sėdmenys ir pritraukiamieji amplitudės gale.",
               "sets": 4,
@@ -647,12 +667,12 @@
           "bonusSets": 1
         },
         {
-          "id": "KB4",
+          "id": "KB5",
           "name": "Standing Kick Hold",
           "seconds": 15,
           "sides": 2,
           "startSide": "left",
-          "image": "assets/K_B4.webp",
+          "image": "assets/K_B5.webp",
           "description": "Stovėk tiesiai, rankos sargyboje. Pakelk tiesią koją priešais save kuo aukščiau, nesilenkdamas atgal, ir išlaikyk. Pradžioje gali prisilaikyti sienos.",
           "focus": "Aktyvus lankstumas: klubo lenkiamųjų jėga aukštiems spyriams.",
           "sets": 4,
@@ -660,9 +680,9 @@
           "restSeconds": 45,
           "variants": [
             {
-              "id": "KB4v",
+              "id": "KB5v",
               "name": "Banded Roundhouse Kick",
-              "image": "assets/K_B4v.webp",
+              "image": "assets/P_A5.webp",
               "description": "Guma prie žemo stulpo ir ant kulkšnies. Kovinė stovėsena: greitas mawashi geri į pilvo aukštį ir iškart atgal į stovėseną. Svarbu greitis pirmyn ir atgal, ne aukštis. Kiekvienas kartojimas maksimaliu greičiu; kai greitis krenta, setą baik.",
               "focus": "Spyrio greitis: klubas ir kelias greičiau išmetami ir grąžinami.",
               "startSide": "left",
@@ -677,12 +697,12 @@
           "bonusSets": 1
         },
         {
-          "id": "KB5",
+          "id": "KB6",
           "name": "Šešėlio serijos",
           "sets": 3,
           "reps": "90 s",
           "restSeconds": 55,
-          "image": "assets/K_B5.webp",
+          "image": "assets/K_B6.webp",
           "description": "Kovinė stovėsena, be svorių. Laikmatis veda: 60 s tiesių smūgių kuo greičiau be sustojimo, kumščiai grįžta prie smakro, tada pyptelėjus 30 s rankos gynyboje prie galvos ir kas 2–3 s vienas stiprus smūgis. Rankų nenuleisk visas 90 s. Tarp serijų rankos visada gynyboje, iškvėpk su kiekvienu smūgiu, pečiai atpalaiduoti.",
           "focus": "Rankų ištvermė: gynyba nekrenta ir rankos neužsirūgšta kovos gale.",
           "seconds": 90,
@@ -699,12 +719,12 @@
           ],
           "variants": [
             {
-              "id": "KB5v",
+              "id": "KB6v",
               "name": "Kova: pratęsimai",
               "sets": 3,
               "reps": "2 min + burpiai",
               "restSeconds": 25,
-              "image": "assets/K_B5v.webp",
+              "image": "assets/K_B6v.webp",
               "description": "Iškart po pagrindinio laiko: pratęsimai po 2 min, prieš kiekvieną 30 s pauzė, kaip laukiant teisėjų sprendimo. Laikmatis rodo eigą: 1-a minutė – serijos po 3–4, 10 s burpių, 2-a minutė – serijos po 5–6, paskutinės 30 s – be sustojimo, ir dar 10 s burpių. Tarp serijų rankos visada gynyboje, iškvėpk su kiekvienu smūgiu, pečiai atpalaiduoti. Ilgiausia kova: 3 + 2 + 2 + 2 = 9 min. Pradžioje tai žiauriai sunku – normalu. Jei krenta smūgių kokybė, pailgink poilsį prieš pratęsimus iki 60 s ir kas savaitę trumpink: 45 s, 30 s, vėliau 15 s.",
               "focus": "Ištvermė: jėgų užtenka ir pratęsimams, iki 9 min.",
               "seconds": 140,
@@ -891,8 +911,18 @@
       "exercises": [
         {
           "id": "KC1",
-          "name": "Explosive Pull-Ups",
+          "name": "Push Press",
           "image": "assets/K_C1.webp",
+          "description": "Štanga prie pečių, trumpas dip žemyn ir tada stiprus stūmimas kojomis bei rankomis virš galvos. Prieš darbinius setus 2–3 lengvesni įšilimo setai. Setą baik 1–2 kartojimais prieš nesėkmę: jėga, ne masė.",
+          "focus": "Jėga iš kojų per korpusą į rankas virš galvos, kaip smūgyje: stiprūs pečiai.",
+          "sets": 3,
+          "reps": "3–5",
+          "restSeconds": 120
+        },
+        {
+          "id": "KC2",
+          "name": "Explosive Pull-Ups",
+          "image": "assets/K_C2.webp",
           "description": "Iš kabėjimo trauk sprogstamai, kuo greičiau smakras virš skersinio, nuleisk lėtai. Be svorio, greitis svarbiau.",
           "focus": "Greita nugara: subalansuoja smūgius ir greičiau grąžina ranką.",
           "sets": 3,
@@ -900,9 +930,9 @@
           "restSeconds": 120,
           "variants": [
             {
-              "id": "KC1v",
+              "id": "KC2v",
               "name": "Archer Pull-Ups",
-              "image": "assets/K_A1.webp",
+              "image": "assets/K_A2.webp",
               "description": "Suimk skersinį labai plačiai, apie dvigubą pečių plotį. Trauk krūtinę prie vienos rankos, kita ranka lieka beveik tiesi ir slysta skersiniu. Lėtai nusileisk, kitą kartą trauk prie kitos rankos. Pečiai žemyn, kūnas nesisupa. Pradėk dešine (silpnesnė nugaros pusė). Per sunku – tiesią ranką šiek tiek sulenk. Setą baik 1–2 kartojimais prieš nesėkmę: jėga, ne masė.",
               "focus": "Nugaros ir rankų jėga be masės: stiprus traukimas, sveiki pečiai, tiesi laikysena.",
               "startSide": "right",
@@ -916,9 +946,9 @@
           "noWeight": true
         },
         {
-          "id": "KC2",
+          "id": "KC3",
           "name": "Explosive Push-Ups",
-          "image": "assets/K_C2.webp",
+          "image": "assets/K_C3.webp",
           "description": "Leiskis į atsispaudimą ir tada stipriai stumkis nuo grindų taip, kad rankos atsiplėštų.",
           "focus": "Kuo greičiau atsispirk, delnai atsiplėšia nuo žemės. Ne iki nesėkmės: kai greitis krenta, baik.",
           "sets": 3,
@@ -926,9 +956,9 @@
           "restSeconds": 90,
           "variants": [
             {
-              "id": "KC2v",
+              "id": "KC3v",
               "name": "Archer Push-Ups",
-              "image": "assets/K_C2v.webp",
+              "image": "assets/K_C3v.webp",
               "description": "Delnai labai plačiai, pirštai šiek tiek į šonus. Leiskis prie vienos rankos, kita lieka tiesi: krūtinė nusileidžia prie sulenktos rankos delno, tada stumk aukštyn, kitą kartą į kitą pusę. Kūnas tiesus kaip lenta. Pradėk dešine (silpnesnė krūtinė). Setą baik 1–2 kartojimais prieš nesėkmę: jėga, ne masė.",
               "focus": "Stūmimo jėga mažai kartojimų: tvirtas smūgis be krūtinės masės.",
               "startSide": "right",
@@ -942,9 +972,9 @@
           "noWeight": true
         },
         {
-          "id": "KC3",
+          "id": "KC4",
           "name": "Wall Handstand Hold",
-          "image": "assets/K_C3.webp",
+          "image": "assets/K_C4.webp",
           "description": "Nugara į sieną, delnai ant grindų 15–20 cm nuo jos. Mostu užmesk kojas, kulnai lengvai atremti į sieną. Rankos tiesios, ausys tarp rankų, pilvas ir sėdmenys įtempti, nugara neišlinkusi. Stumk grindis nuo savęs. Lipk žemyn ramiai, po vieną koją.",
           "focus": "Pečių jėga ir atvėrimas: rankos laisviau kyla virš galvos, tvirtas korpusas.",
           "seconds": 30,
@@ -953,9 +983,9 @@
           "restSeconds": 75,
           "variants": [
             {
-              "id": "KC3v",
+              "id": "KC4v",
               "name": "Pike Push-Ups",
-              "image": "assets/K_C3v.webp",
+              "image": "assets/K_C4v.webp",
               "description": "Kojų pirštai ant kėdės, delnai ant grindų kiek plačiau nei pečiai, klubai aukštai, liemuo beveik statmenas. Lenk alkūnes atgal, ne į šonus, ir leisk galvą žemyn tarp rankų iki pat grindų, tada stumk aukštyn. Lengviau – kojos ant grindų. Setą baik 1–2 kartojimais prieš nesėkmę: jėga, ne masė.",
               "focus": "Pečių jėga be krūtinės: rankos ir gynyba ilgiau laikosi aukštai, krūtinė neauga.",
               "sets": 3,
@@ -967,24 +997,24 @@
           "noWeight": true
         },
         {
-          "id": "KC4",
+          "id": "KC5",
           "name": "Hanging L-Sit",
           "sets": 4,
           "reps": "15–20 s",
           "restSeconds": 60,
-          "image": "assets/K_C4.webp",
+          "image": "assets/K_C5.webp",
           "description": "Kabėk ant skersinio, pečiai įtempti, ne prie ausų. Tiesias kojas kelk į priekį iki horizontalės ir laikyk, kojos kartu, pirštai ištiesti. Per sunku – laikyk sulenktus kelius prie krūtinės.",
           "focus": "Presas ir klubų lenkiamieji: aukštesni keliai ir spyriai, tvirtas korpusas smūgiui.",
           "seconds": 20,
           "variants": [
             {
-              "id": "KC4v",
+              "id": "KC5v",
               "name": "Hollow Body Hold",
               "tag": "ant grindų",
               "sets": 4,
               "reps": "30 s",
               "restSeconds": 45,
-              "image": "assets/K_C4v.webp",
+              "image": "assets/K_C5v.webp",
               "description": "Gulėk ant nugaros, juosmuo prispaustas prie grindų. Pakelk pečius, ištiestas rankas už galvos ir tiesias kojas 20–30 cm nuo grindų ir laikyk. Juosmuo kyla – kelk kojas aukščiau arba sulenk kelius.",
               "focus": "Viso korpuso įtampa kaip per kime: kūnas vienas blokas smūgiuojant ir gaunant smūgius.",
               "seconds": 30,
@@ -994,12 +1024,12 @@
           "noWeight": true
         },
         {
-          "id": "KC5",
+          "id": "KC6",
           "name": "Dead Bug (3 s)",
           "sets": 3,
           "reps": "60 s",
           "restSeconds": 45,
-          "image": "assets/K_C5.webp",
+          "image": "assets/K_C6.webp",
           "description": "Gulėk ant nugaros, rankos ištiestos į lubas, keliai sulenkti 90° virš klubų. Juosmuo visą laiką prispaustas prie grindų. Laikmatis rodo eigą: 12 s laikai pradinę padėtį, tada pyptelėjus lėtai tiesi priešingą ranką už galvos ir koją į priekį, kad liktų 2–3 cm virš grindų, 3 s laikai ir lėtai grąžini; kitas pyptelėjimas – kita pusė. Jei juosmuo kyla nuo grindų, koją tiesk aukščiau.",
           "focus": "Core: juosmuo lieka prispaustas, kai juda priešinga ranka ir koja.",
           "seconds": 60,
@@ -1044,13 +1074,13 @@
           ],
           "variants": [
             {
-              "id": "KC5v",
+              "id": "KC6v",
               "name": "Bear Plank: rankos ir kojos",
               "tag": "iš seminaro",
               "sets": 3,
               "reps": "1,5 min",
               "restSeconds": 55,
-              "image": "assets/K_C5v.webp",
+              "image": "assets/K_C6v.webp",
               "description": "Pratimas iš kata seminaro. Rankos po pečiais kaip atsispaudimams, keliai sulenkti po klubais ir pakelti 2–3 cm nuo žemės, nugara tiesi. Visą laiką presas įtemptas ir korpusas nejuda: klubai nesisuka ir nekyla, net kai pakeli ranką ar koją. Laikmatis pats rodo eigą ir pypteli: 20 s tiesiog laikai, tada po 10 s dešinė ranka į priekį, kairė koja atgal, kairė ranka, dešinė koja. Paskutinė dalis – priešinga ranka ir koja kartu: pyptelėjus pakeli, 3 s laikai ir lėtai nuleidi, kitas pyptelėjimas – kita pusė. Kvėpuok ramiai, kvapo nesulaikyk. Jei keliai paliečia žemę, iškart vėl pakelk ir tęsk.",
               "focus": "Core: korpusas tvirtas ir nejuda, kai dirba rankos ir kojos, kaip smūgiuojant ir spiriant.",
               "seconds": 96,
@@ -1105,25 +1135,25 @@
           ]
         },
         {
-          "id": "KC6",
+          "id": "KC7",
           "name": "Jump Squat Intervals",
           "sets": 8,
           "reps": "20 s",
           "restSeconds": 5,
-          "image": "assets/K_C6.webp",
+          "image": "assets/K_C7.webp",
           "description": "Intervalai: 20 s kuo daugiau pritūpimų su šuoliu, tada 10 s poilsio (5 s poilsis ir 5 s pasiruošimas), ir taip visus setus. Šuolis nebūtinai aukščiausias: svarbu išlaikyti tempą iki galo. Nusileisk minkštai ant pirštų, keliai neina į vidų. Skaičiuok pakartojimus ir kas savaitę per 20 s padaryk bent vienu daugiau.",
           "focus": "Ištvermė: kojos neapsunksta per kovą ir pratęsimus.",
           "seconds": 20,
           "noWeight": true,
           "variants": [
             {
-              "id": "KC6v",
+              "id": "KC7v",
               "name": "Kick Intervals",
               "tag": "spyriai",
               "sets": 8,
               "reps": "20 s",
               "restSeconds": 5,
-              "image": "assets/K_C6v.webp",
+              "image": "assets/K_C7v.webp",
               "description": "Intervalai su spyriais: 20 s kuo greičiau pakaitomis žemi ir vidutiniai mawashi geri kaire ir dešine, 10 s poilsio, ir taip visus setus. Rankos gynyboje, atraminė koja ant pirštų, po kiekvieno spyrio koja grįžta į stovėseną. Guma nebūtina, su ja sunkiau.",
               "focus": "Ištvermė: spyriai išlieka greiti ir pratęsimuose.",
               "seconds": 20,
@@ -1333,8 +1363,18 @@
       "exercises": [
         {
           "id": "KD1",
-          "name": "Split Squat Jump",
+          "name": "Trap-Bar Deadlift",
           "image": "assets/K_D1.webp",
+          "description": "Atsistok trap bar viduje, suimk rankenas ir kelk svorį išlaikydamas neutralią nugarą bei tvirtą atramą. Prieš darbinius setus 2–3 lengvesni įšilimo setai. Setą baik 1–2 kartojimais prieš nesėkmę: jėga, ne masė.",
+          "focus": "Išlaiko visos nugaros ir kojų jėgą: tvirtas pagrindas kiekvienam judesiui.",
+          "sets": 3,
+          "reps": "3–5",
+          "restSeconds": 150
+        },
+        {
+          "id": "KD2",
+          "name": "Split Squat Jump",
+          "image": "assets/K_D2.webp",
           "description": "Įtūpstas, priekinis kelis virš pėdos. Sprogstamai šok aukštyn, ore sukeisk kojas ir nusileisk į įtūpstą su kita koja priekyje.",
           "focus": "Greitis ir minkštas nusileidimas.",
           "sets": 3,
@@ -1342,9 +1382,9 @@
           "restSeconds": 90,
           "variants": [
             {
-              "id": "KD1v",
+              "id": "KD2v",
               "name": "Lateral Bound",
-              "image": "assets/K_D1v.webp",
+              "image": "assets/K_D2v.webp",
               "description": "Stovėk ant vienos kojos, pritūpk ir sprogstamai atsispirk į šoną. Nusileisk ant kitos kojos minkštai, kelis virš pėdos, ir sustok 1 s. Pradėk kaire koja (atsispiria kairė). Kiekvienas kartojimas maksimaliu greičiu; kai greitis krenta, setą baik.",
               "focus": "Šoninis sprogstamumas: greitas išėjimas iš linijos ir kampo keitimas.",
               "startSide": "left",
@@ -1358,11 +1398,11 @@
           "noWeight": true
         },
         {
-          "id": "KD2",
+          "id": "KD3",
           "name": "Copenhagen Plank",
           "seconds": 25,
           "sides": 2,
-          "image": "assets/K_D2.webp",
+          "image": "assets/K_D3.webp",
           "description": "Šoninė planka ant dilbio: viršutinės kojos vidinė pusė ant suolo, apatinė koja laisva po suolu. Pakelk klubus, kad kūnas būtų tiesus, ir išlaikyk. Per sunku: dėk ant suolo kelį, ne pėdą.",
           "focus": "Pritraukiamieji raumenys: stabilesnis dubuo, mažiau kirkšnies traumų.",
           "sets": 4,
@@ -1371,13 +1411,13 @@
           "startSide": "left",
           "variants": [
             {
-              "id": "KD2v",
+              "id": "KD3v",
               "name": "Ball Squeeze",
               "tag": "kamuolys tarp kelių",
               "sets": 3,
               "reps": "60 s",
               "restSeconds": 45,
-              "image": "assets/K_D2v.webp",
+              "image": "assets/K_D3v.webp",
               "description": "Gulėk ant nugaros, keliai sulenkti, pėdos ant grindų, tarp kelių minkštas kamuolys ar sulankstyta pagalvė. Laikmatis veda: pyptelėjus 5 s spausk keliais iš visų jėgų, kitas pyptelėjimas – 5 s atleisk. Juosmuo prie grindų, kvapo nesulaikyk.",
               "focus": "Kirkšnis ir šlaunų vidus: saugo spiriant, tvirtesnė sanchin ir kiba dachi.",
               "seconds": 60,
@@ -1438,22 +1478,22 @@
           "bonusSets": 1
         },
         {
-          "id": "KD3",
+          "id": "KD4",
           "name": "Cossack Squat (savo svoriu)",
           "sets": 4,
           "reps": "6 / pusė",
           "restSeconds": 60,
-          "image": "assets/K_D3.webp",
+          "image": "assets/K_D4.webp",
           "description": "Plačiai išsižergk, pėdos šiek tiek į šonus. Lėtai leiskis ant vienos kojos iki galo, kulnas prie žemės, kita koja tiesi, pirštai į viršų. Krūtinė aukštai, rankos priekyje. Pakilk ir pereik į kitą pusę. Pradėk kaire.",
           "focus": "Pritraukiamieji ir klubai: gilesnė stovėsena, lankstesni klubai spyriams.",
           "startSide": "left",
           "variants": [
             {
-              "id": "KD3v",
+              "id": "KD4v",
               "name": "Kiba Dachi Hold",
               "tag": "kūno svoris",
               "seconds": 45,
-              "image": "assets/K_D3v.webp",
+              "image": "assets/K_D4v.webp",
               "description": "Plati stovėsena, pėdos lygiagrečios, šlaunys beveik lygiagrečios žemei. Keliai stumiami į išorę virš pėdų, kumščiai prie klubų, nugara tiesi. Laikyk ir ramiai kvėpuok.",
               "focus": "Karatė stovėsena: klubų ir šlaunų jėga be svorio.",
               "sets": 3,
@@ -1466,9 +1506,9 @@
           "bonusSets": 1
         },
         {
-          "id": "KD4",
+          "id": "KD5",
           "name": "Mawashi + Uchi Knee Hold",
-          "image": "assets/K_D4.webp",
+          "image": "assets/K_D5.webp",
           "description": "Stovėk ant vienos kojos, rankos gynyboje. 20 s laikyk kelią iškeltą į šoną klubo aukštyje ir pasuktą kaip mawashi geri, blauzda lygiagreti grindims. Tada 20 s – kelias priekyje, patrauktas skersai kūno (uchi). Kelias kuo aukščiau, liemuo tiesus. Per sunku – lengvai prisilaikyk sienos.",
           "focus": "Aukštesni spyriai: klubo jėga spyrio pozicijose. Kairė silpnesnė, todėl pirma ir gauna papildomą setą.",
           "seconds": 40,
@@ -1489,10 +1529,10 @@
           "restSeconds": 45,
           "variants": [
             {
-              "id": "KD4v",
+              "id": "KD5v",
               "name": "Mawashi + Uchi Knee Raises",
               "tag": "dinamiškai",
-              "image": "assets/K_D4v.webp",
+              "image": "assets/K_D5v.webp",
               "description": "Stovėk ant vienos kojos, rankos gynyboje. 5 kartus kelk kelią į šoną ir pasuk kaip mawashi geri, viršuje 2 s sulaikyk ir lėtai nuleisk. Tada 5 kartus kelk kelią priekyje skersai kūno (uchi), viršuje irgi 2 s.",
               "focus": "Klubo jėga ir valdymas spyrio pozicijose, kairė koja pirma.",
               "startSide": "left",
@@ -1507,12 +1547,12 @@
           "bonusSets": 1
         },
         {
-          "id": "KD5",
+          "id": "KD6",
           "name": "Bear Plank: rankos ir kojos",
           "sets": 3,
           "reps": "1,5 min",
           "restSeconds": 55,
-          "image": "assets/K_D5.webp",
+          "image": "assets/K_D6.webp",
           "description": "Pratimas iš kata seminaro. Rankos po pečiais kaip atsispaudimams, keliai sulenkti po klubais ir pakelti 2–3 cm nuo žemės, nugara tiesi. Visą laiką presas įtemptas ir korpusas nejuda: klubai nesisuka ir nekyla, net kai pakeli ranką ar koją. Laikmatis pats rodo eigą ir pypteli: 20 s tiesiog laikai, tada po 10 s dešinė ranka į priekį, kairė koja atgal, kairė ranka, dešinė koja. Paskutinė dalis – priešinga ranka ir koja kartu: pyptelėjus pakeli, 3 s laikai ir lėtai nuleidi, kitas pyptelėjimas – kita pusė. Kvėpuok ramiai, kvapo nesulaikyk. Jei keliai paliečia žemę, iškart vėl pakelk ir tęsk.",
           "focus": "Core: korpusas tvirtas ir nejuda, kai dirba rankos ir kojos, kaip smūgiuojant ir spiriant.",
           "seconds": 96,
@@ -1565,13 +1605,13 @@
           ],
           "variants": [
             {
-              "id": "KD5v",
+              "id": "KD6v",
               "name": "Dead Bug (3 s)",
               "tag": "ant nugaros",
               "sets": 3,
               "reps": "60 s",
               "restSeconds": 45,
-              "image": "assets/K_D5v.webp",
+              "image": "assets/K_D6v.webp",
               "description": "Gulėk ant nugaros, rankos ištiestos į lubas, keliai sulenkti 90° virš klubų. Juosmuo visą laiką prispaustas prie grindų. Laikmatis rodo eigą: 12 s laikai pradinę padėtį, tada pyptelėjus lėtai tiesi priešingą ranką už galvos ir koją į priekį, kad liktų 2–3 cm virš grindų, 3 s laikai ir lėtai grąžini; kitas pyptelėjimas – kita pusė. Jei juosmuo kyla nuo grindų, koją tiesk aukščiau.",
               "focus": "Core: juosmuo lieka prispaustas, kai juda priešinga ranka ir koja.",
               "seconds": 60,
