@@ -480,7 +480,7 @@
           "hold": 45,
           "sides": 1,
           "image": "assets/S_straddle.webp",
-          "description": "Sėdėk kojas išskėtęs kuo plačiau, keliai į viršų. Lenkis pirmyn tiesia nugara, rankas slinkdamas grindimis.",
+          "description": "Sėdėk kojas išskėtęs kuo plačiau, keliai į viršų. Lenkis pirmyn tiesia nugara, rankas slinkdamas grindimis. Nugara linksta – sėsk ant pagalvės: dubuo pasisuka į priekį ir tempia ten, kur reikia.",
           "focus": "šoniniam špagatui ir aukštiems spyriams"
         },
         {
@@ -491,6 +491,33 @@
           "image": "assets/S_calf.webp",
           "description": "Rankomis atsiremk į sieną, galinė koja tiesi, kulnas prie grindų. Lėtai stumk klubus link sienos.",
           "focus": "blauzdoms ir Achilui po šuolių, judėjimui ant pirštų"
+        },
+        {
+          "id": "S_half_saddle",
+          "name": "Half Saddle (koja atgal)",
+          "hold": 45,
+          "sides": 2,
+          "image": "assets/S_half_saddle.webp",
+          "description": "Sėsk ant grindų: viena koja ištiesta priekyje, kita sulenkta atgal, pėda prie pat klubo, pirštai tiesiai atgal. Atsiremk delnais už nugaros ir lėtai lenkis atgal, kol tempia sulenktos kojos šlaunies priekį ir klubą. Sulenktos kojos kelis lieka ant žemės. Spaudžia kelį – pasidėk pagalvę po sėdmenimis ir mažiau lenkis. Pradėk kaire: ji kietesnė.",
+          "focus": "šlaunies priekiui ir klubui: tai sulenktos kojos pusė to karate tempimo"
+        },
+        {
+          "id": "S_ir_9090",
+          "name": "90/90 Hip Stretch (vidinis sukimas)",
+          "hold": 45,
+          "sides": 2,
+          "image": "assets/S_ir_9090.webp",
+          "description": "Sėsk 90/90: priekinė koja sulenkta 90° priešais tave, galinė – 90° į šoną, pėda už nugaros. Pasisuk į galinės kojos pusę, atsiremk delnais ir lėtai leisk galinį klubą link grindų, kol tempia galinio klubo šoną. Nugara tiesi, nesispausk per jėgą. Pradėk, kai už nugaros kairė koja.",
+          "focus": "klubo vidiniam sukimui: be jo koja atgal nesusilenkia ir dubuo nesėda tiesiai"
+        },
+        {
+          "id": "S_hurdler",
+          "name": "Hurdler Straddle (ant pagalvės)",
+          "hold": 60,
+          "sides": 2,
+          "image": "assets/S_hurdler.webp",
+          "description": "Tas pats karate tempimas, tik lengviau: sėsk ant sulankstytos pagalvės, kad klubai būtų aukščiau už kelius. Viena koja sulenkta atgal (pėda prie klubo), kita ištiesta plačiai į šoną, pirštai į viršų. Delnais atsiremk už nugaros ir sėdėk tiesia nugara – kol kas to užtenka. Kai bus lengva, lenkis prie tiesios kojos, per vidurį ir prie sulenktos. Kas savaitę pagalvę pažemink. Pradėk kaire.",
+          "focus": "dubeniui ir klubams: po kelių savaičių sėdėsi be pagalvės ir galėsi lenktis"
         }
       ]
     },
@@ -1000,6 +1027,15 @@
           "focus": "dinamiškas klubų apšilimas prieš sunkius pratimus ir spyrius"
         },
         {
+          "id": "W_9090",
+          "name": "90/90 Hip Switch",
+          "hold": 30,
+          "sides": 1,
+          "image": "assets/W_9090.webp",
+          "description": "Sėsk ant grindų, abu keliai sulenkti 90°: viena koja priekyje, kita šone. Nekeldamas pėdų lėtai versk kelius į kitą pusę ir atgal. Nugara tiesi, rankomis gali atsiremti.",
+          "focus": "klubo vidinė ir išorinė rotacija"
+        },
+        {
           "id": "W_wgs",
           "name": "World's Greatest Stretch",
           "hold": 20,
@@ -1072,6 +1108,33 @@
           "image": "assets/S_wrist.webp",
           "description": "Atsiremk keturiomis, delnai ant grindų, pirštai atgal į kelius. Lėtai sėskis atgal, kol pajusi tempimą dilbiuose.",
           "focus": "riešams ir dilbiams: smūgiams ir atsispaudimams ant kumščių"
+        },
+        {
+          "id": "S_half_saddle",
+          "name": "Half Saddle (koja atgal)",
+          "hold": 45,
+          "sides": 2,
+          "image": "assets/S_half_saddle.webp",
+          "description": "Sėsk ant grindų: viena koja ištiesta priekyje, kita sulenkta atgal, pėda prie pat klubo, pirštai tiesiai atgal. Atsiremk delnais už nugaros ir lėtai lenkis atgal, kol tempia sulenktos kojos šlaunies priekį ir klubą. Sulenktos kojos kelis lieka ant žemės. Spaudžia kelį – pasidėk pagalvę po sėdmenimis ir mažiau lenkis. Pradėk kaire: ji kietesnė.",
+          "focus": "šlaunies priekiui ir klubui: tai sulenktos kojos pusė to karate tempimo"
+        },
+        {
+          "id": "S_ir_9090",
+          "name": "90/90 Hip Stretch (vidinis sukimas)",
+          "hold": 45,
+          "sides": 2,
+          "image": "assets/S_ir_9090.webp",
+          "description": "Sėsk 90/90: priekinė koja sulenkta 90° priešais tave, galinė – 90° į šoną, pėda už nugaros. Pasisuk į galinės kojos pusę, atsiremk delnais ir lėtai leisk galinį klubą link grindų, kol tempia galinio klubo šoną. Nugara tiesi, nesispausk per jėgą. Pradėk, kai už nugaros kairė koja.",
+          "focus": "klubo vidiniam sukimui: be jo koja atgal nesusilenkia ir dubuo nesėda tiesiai"
+        },
+        {
+          "id": "S_hurdler",
+          "name": "Hurdler Straddle (ant pagalvės)",
+          "hold": 60,
+          "sides": 2,
+          "image": "assets/S_hurdler.webp",
+          "description": "Tas pats karate tempimas, tik lengviau: sėsk ant sulankstytos pagalvės, kad klubai būtų aukščiau už kelius. Viena koja sulenkta atgal (pėda prie klubo), kita ištiesta plačiai į šoną, pirštai į viršų. Delnais atsiremk už nugaros ir sėdėk tiesia nugara – kol kas to užtenka. Kai bus lengva, lenkis prie tiesios kojos, per vidurį ir prie sulenktos. Kas savaitę pagalvę pažemink. Pradėk kaire.",
+          "focus": "dubeniui ir klubams: po kelių savaičių sėdėsi be pagalvės ir galėsi lenktis"
         }
       ]
     },
@@ -1090,6 +1153,18 @@
           "description": "Pritūpk negiliai ir iš apačios sprogstamai pašok aukštyn. Nusileisk minkštai ir išlaikyk ritmą.",
           "focus": "Greitis ir galia.",
           "variants": [
+            {
+              "id": "C1v2",
+              "name": "Prisoner Jump Squat",
+              "tag": "rankos už galvos",
+              "sets": 4,
+              "reps": "5",
+              "restSeconds": 75,
+              "image": "assets/C_1v2.webp",
+              "description": "Sunerk pirštus ant pakaušio, alkūnės į šonus, krūtinė aukštai. Pritūpk iki šlaunų lygiagrečiai su grindimis ir iš apačios sprogstamai šok aukštyn, rankų nuo galvos neatitrauk. Nusileisk minkštai ant pėdų priekio, keliai virš pirštų, ir iškart kitas šuolis.",
+              "focus": "Kojų sprogstamumas be rankų mosto: visą šuolį daro kojos ir korpusas – greitesnis spyris ir įėjimas. Rampage Jackson pratimas.",
+              "noWeight": true
+            },
             {
               "id": "C1v",
               "name": "Dumbbell Jump Squat",
@@ -1524,6 +1599,15 @@
           "focus": "dinamiškas klubų apšilimas prieš sunkius pratimus ir spyrius"
         },
         {
+          "id": "W_9090",
+          "name": "90/90 Hip Switch",
+          "hold": 30,
+          "sides": 1,
+          "image": "assets/W_9090.webp",
+          "description": "Sėsk ant grindų, abu keliai sulenkti 90°: viena koja priekyje, kita šone. Nekeldamas pėdų lėtai versk kelius į kitą pusę ir atgal. Nugara tiesi, rankomis gali atsiremti.",
+          "focus": "klubo vidinė ir išorinė rotacija"
+        },
+        {
           "id": "W_ball_squeeze",
           "name": "Ball Squeeze (kamuolys tarp kelių)",
           "hold": 40,
@@ -1630,8 +1714,35 @@
           "hold": 45,
           "sides": 1,
           "image": "assets/S_straddle.webp",
-          "description": "Sėdėk kojas išskėtęs kuo plačiau, keliai į viršų. Lenkis pirmyn tiesia nugara, rankas slinkdamas grindimis.",
+          "description": "Sėdėk kojas išskėtęs kuo plačiau, keliai į viršų. Lenkis pirmyn tiesia nugara, rankas slinkdamas grindimis. Nugara linksta – sėsk ant pagalvės: dubuo pasisuka į priekį ir tempia ten, kur reikia.",
           "focus": "šoniniam špagatui ir aukštiems spyriams"
+        },
+        {
+          "id": "S_half_saddle",
+          "name": "Half Saddle (koja atgal)",
+          "hold": 45,
+          "sides": 2,
+          "image": "assets/S_half_saddle.webp",
+          "description": "Sėsk ant grindų: viena koja ištiesta priekyje, kita sulenkta atgal, pėda prie pat klubo, pirštai tiesiai atgal. Atsiremk delnais už nugaros ir lėtai lenkis atgal, kol tempia sulenktos kojos šlaunies priekį ir klubą. Sulenktos kojos kelis lieka ant žemės. Spaudžia kelį – pasidėk pagalvę po sėdmenimis ir mažiau lenkis. Pradėk kaire: ji kietesnė.",
+          "focus": "šlaunies priekiui ir klubui: tai sulenktos kojos pusė to karate tempimo"
+        },
+        {
+          "id": "S_ir_9090",
+          "name": "90/90 Hip Stretch (vidinis sukimas)",
+          "hold": 45,
+          "sides": 2,
+          "image": "assets/S_ir_9090.webp",
+          "description": "Sėsk 90/90: priekinė koja sulenkta 90° priešais tave, galinė – 90° į šoną, pėda už nugaros. Pasisuk į galinės kojos pusę, atsiremk delnais ir lėtai leisk galinį klubą link grindų, kol tempia galinio klubo šoną. Nugara tiesi, nesispausk per jėgą. Pradėk, kai už nugaros kairė koja.",
+          "focus": "klubo vidiniam sukimui: be jo koja atgal nesusilenkia ir dubuo nesėda tiesiai"
+        },
+        {
+          "id": "S_hurdler",
+          "name": "Hurdler Straddle (ant pagalvės)",
+          "hold": 60,
+          "sides": 2,
+          "image": "assets/S_hurdler.webp",
+          "description": "Tas pats karate tempimas, tik lengviau: sėsk ant sulankstytos pagalvės, kad klubai būtų aukščiau už kelius. Viena koja sulenkta atgal (pėda prie klubo), kita ištiesta plačiai į šoną, pirštai į viršų. Delnais atsiremk už nugaros ir sėdėk tiesia nugara – kol kas to užtenka. Kai bus lengva, lenkis prie tiesios kojos, per vidurį ir prie sulenktos. Kas savaitę pagalvę pažemink. Pradėk kaire.",
+          "focus": "dubeniui ir klubams: po kelių savaičių sėdėsi be pagalvės ir galėsi lenktis"
         }
       ]
     }

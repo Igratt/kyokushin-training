@@ -39,12 +39,17 @@ BONUS_SETS = 1
 copies = []
 
 
+def suffix(variant):
+    """'' for the exercise, 'v' for its variant; a string is used as is ('v2': a slot's second variant)."""
+    return variant if isinstance(variant, str) else "v" if variant else ""
+
+
 def picture(src_id, day, n, variant):
     src = by_id[src_id]["image"].replace(".png", ".webp")
     old_n = int(re.match(r"[A-Z](\d+)", src_id).group(1))
     if old_n == n:
         return src
-    dst = f"assets/P_{day}{n}{'v' if variant else ''}.webp"
+    dst = f"assets/P_{day}{n}{suffix(variant)}.webp"
     copies.append((src, dst, n))
     return dst
 
@@ -53,7 +58,7 @@ def reuse(src_id, day, n, sets, reps, rest, variant=False, **extra):
     e = {k: copy.deepcopy(v) for k, v in by_id[src_id].items() if k in KEEP}
     e["image"] = picture(src_id, day, n, variant)
     e.update(sets=sets, reps=reps, restSeconds=rest, **extra)
-    return {"id": f"P{day}{n}{'v' if variant else ''}", **e}
+    return {"id": f"P{day}{n}{suffix(variant)}", **e}
 
 
 def new(day, n, name, sets, reps, rest, description, focus, **extra):
@@ -151,6 +156,7 @@ C = [
                        "Stovėk tiesiai, pėdos kartu. Lenkis visu kūnu į priekį, kol pradedi kristi, ir tą akimirką pagauk kritimą sprogstamu 5 m sprintu.",
                        "Pirmas žingsnis ir pagreitis iš vietos.")),
     with_variants(reuse("C1", "C", 2, 4, "3", 90, focus="Maksimalus aukštis, minkštas nusileidimas."),
+                  reuse("C1v2", "C", 2, 4, "5", 90, "v2", noWeight=True),  # 2026-12-10: prisoner jump squat first
                   reuse("C1v", "C", 2, 4, "3", 90, True)),
     with_variants(new("C", 3, "Kettlebell Swing", 4, "8", 90,
         "Gira tarp kojų, nugara tiesi, klubai atgal. Sprogstamai stumk klubus pirmyn, gira kyla iki krūtinės "

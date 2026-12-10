@@ -1,7 +1,8 @@
 """Hip work for src/data/programs/kyokushin-mix.json (idempotent: replaces what it added before).
 
 - `warmup` of every day: a ~8 min guided whole-body warm-up, top down (pictures from tools/draw_hips.py);
-  lower-body days get the extra hip drills, upper-body days the scapular push-ups.
+  lower-body days get the extra hip drills, upper-body days the scapular push-ups. The 90/90 Hip Switch is on every
+  day since 2026-12-10 (his ask: tight hips and pelvis, he could not sit upright in the hurdler straddle).
 - Exercise 10 of every day: one hip strength exercise (Copenhagen plank, kick hold, Cossack squat).
 - `startSide` on one-sided exercises: the user's weaker side first (legs: left, chest: right).
 
@@ -63,7 +64,7 @@ WARMUP_ITEMS = {
 WARMUP_ORDER = [
     ("jacks", "upper lower full"), ("arm_circles", "upper lower full"), ("cat_cow", "upper lower full"),
     ("tspine", "upper lower full"), ("scap_pushup", "upper full"), ("inchworm", "upper lower full"),
-    ("hip_cars", "upper lower full"), ("leg_swings", "upper lower full"), ("9090", "lower"),
+    ("hip_cars", "upper lower full"), ("leg_swings", "upper lower full"), ("9090", "upper lower full"),
     ("ball_squeeze", "lower full"), ("cossack", "lower full"), ("wgs", "upper lower full"), ("deep_squat", "upper lower full"),
 ]
 
@@ -141,7 +142,7 @@ def main():
     with open(PATH, "w", encoding="utf-8", newline="\n") as f:
         json.dump(prog, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print("updated", PATH)
+    print("wrote", PATH)
 
 
 if __name__ == "__main__":

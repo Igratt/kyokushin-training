@@ -2,6 +2,11 @@
 
 Main lifts (Back Squat, Bench Press, Trap-Bar Deadlift, Push Press) keep no variants on purpose,
 so their weights stay comparable from week to week.
+
+V2 (2026-12-10, his ask): a second variant put FIRST, before the one in V (the app rotates base -> variant 1 ->
+variant 2). Its id and picture end in "v2" (C1v2, C_1v2.webp), so the old variant keeps its id "C1v" and with it the
+weights history. Sets and rest are those of the exercise it belongs to. make_karate_power, make_hard_gym and
+make_bodyweight reuse it by id. Picture: tools/draw_mobility.py.
 """
 import json
 
@@ -79,6 +84,15 @@ V = {
                focus="Sukimas iš liemens, nugara tiesi."),
 }
 
+V2 = {
+    "C1": dict(name="Prisoner Jump Squat", tag="rankos už galvos", reps="5",
+               description="Sunerk pirštus ant pakaušio, alkūnės į šonus, krūtinė aukštai. Pritūpk iki šlaunų "
+                           "lygiagrečiai su grindimis ir iš apačios sprogstamai šok aukštyn, rankų nuo galvos "
+                           "neatitrauk. Nusileisk minkštai ant pėdų priekio, keliai virš pirštų, ir iškart kitas šuolis.",
+               focus="Kojų sprogstamumas be rankų mosto: visą šuolį daro kojos ir korpusas – greitesnis spyris ir "
+                     "įėjimas. Rampage Jackson pratimas."),
+}
+
 data = json.load(open(PATH, encoding="utf-8"))
 added = 0
 for day in data["days"]:
@@ -94,6 +108,14 @@ for day in data["days"]:
         variant.update({k: v[k] for k in ("seconds", "sides") if k in v})  # timed variants (Side Plank)
         ex["variants"] = [variant]
         added += 1
+        v2 = V2.get(ex["id"])
+        if v2:  # first, before the variant above
+            ex["variants"].insert(0, {"id": ex["id"] + "v2", "name": v2["name"], "tag": v2["tag"], "sets": ex["sets"],
+                                      "reps": v2["reps"], "restSeconds": ex["restSeconds"],
+                                      "image": f"assets/{day['id']}_{n}v2.webp", "description": v2["description"],
+                                      "focus": v2["focus"], "noWeight": True})
+            added += 1
 json.dump(data, open(PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("variants added:", added)
+print("wrote", PATH)
 print("without variants:", [e["name"] for d in data["days"] for e in d["exercises"] if "variants" not in e])

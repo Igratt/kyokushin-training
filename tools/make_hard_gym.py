@@ -39,13 +39,18 @@ BONUS_SETS = 1  # extra set for the weaker side on every one-sided exercise
 copies = []
 
 
+def suffix(variant):
+    """'' for the exercise, 'v' for its variant; a string is used as is ('v2': a slot's second variant)."""
+    return variant if isinstance(variant, str) else "v" if variant else ""
+
+
 def picture(src_id, day, n, variant):
     """Image path for the exercise at position n: the original if its number matches, else a renumbered copy."""
     src = by_id[src_id]["image"].replace(".png", ".webp")
     old_n = int(re.match(r"[A-Z](\d+)", src_id).group(1))
     if old_n == n:
         return src
-    dst = f"assets/G_{day}{n}{'v' if variant else ''}.webp"
+    dst = f"assets/G_{day}{n}{suffix(variant)}.webp"
     copies.append((src, dst, n))
     return dst
 
@@ -54,7 +59,7 @@ def reuse(src_id, day, n, sets, reps, rest, variant=False, **extra):
     e = {k: copy.deepcopy(v) for k, v in by_id[src_id].items() if k in KEEP}
     e["image"] = picture(src_id, day, n, variant)
     e.update(sets=sets, reps=reps, restSeconds=rest, **extra)
-    e = {"id": f"G{day}{n}{'v' if variant else ''}", **e}
+    e = {"id": f"G{day}{n}{suffix(variant)}", **e}
     return e
 
 
@@ -136,7 +141,9 @@ C = [
 ]
 
 D = [
-    with_variants(reuse("C1", "D", 1, 3, "3", 75), reuse("C1v", "D", 1, 3, "3", 75, True)),
+    with_variants(reuse("C1", "D", 1, 3, "3", 75),
+                  reuse("C1v2", "D", 1, 3, "5", 75, "v2", noWeight=True),  # 2026-12-10: prisoner jump squat first
+                  reuse("C1v", "D", 1, 3, "3", 75, True)),
     reuse("C2", "D", 2, 4, "5", 150),
     with_variants(new("D", 3, "Single-Leg Glute Bridge", 4, "10–12 / koja", 60,
         "Gulėk ant nugaros, vienos kojos pėda ant grindų arti sėdmenų, kita koja ištiesta. Remdamasis kulnu kelk klubus, kol kūnas tiesus nuo pečių iki kelio, viršuje 1–2 s suspausk sėdmenį ir lėtai nuleisk. Per lengva: hantelis ant klubo arba 3 s pauzė viršuje.",

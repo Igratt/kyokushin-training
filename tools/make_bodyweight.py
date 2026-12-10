@@ -20,8 +20,12 @@ longer.
 
 Pictures: new ones from tools/draw_bodyweight.py (KD_*.webp, named after the slot each was drawn for: KD_A1 = Archer
 Pull-Ups with corner number 1; S_hang/eagle/biceps/bridge/frog, W_ball_squeeze). Every slot whose number differs gets
-a renumbered copy (rebadge.py) K_<day><n>[v].webp, so a source picture is never overwritten.
-Pipeline: add_variants -> add_hips -> make_hard_gym -> make_karate_power -> make_bodyweight -> add_core.
+a renumbered copy (rebadge.py) K_<day><n>[v].webp, so a source picture is never overwritten. A slot's second
+variant has the suffix v2 (K_D2v2.webp, the mix's C_1v2.webp has corner number 1).
+
+His ask (2026-12-10): hips and pelvis are very tight (he could not sit upright in the hurdler straddle), so every
+day's stretching ends with add_stretches.PELVIS, and the prisoner jump squat is D slot 2's second variant.
+Pipeline: add_stretches -> add_variants -> add_hips -> make_hard_gym -> make_karate_power -> make_bodyweight -> add_core.
 
 Usage:  py tools/make_bodyweight.py
 """
@@ -31,6 +35,7 @@ import os
 import re
 
 from add_hips import warmup_for
+from add_stretches import PELVIS
 from add_stretches import S as STRETCHES
 from rebadge import rebadge
 
@@ -56,7 +61,13 @@ STOP = " Setą baik 1–2 kartojimais prieš nesėkmę: jėga, ne masė."
 
 
 def number(image):
-    return int(re.search(r"(\d+)v?\.(?:webp|png)$", image).group(1))
+    """The corner number from the file name: C_1.webp, C_1v.webp and C_1v2.webp (a second variant) are all 1."""
+    return int(re.search(r"(\d+)(?:v\d*)?\.(?:webp|png)$", image).group(1))
+
+
+def suffix(variant):
+    """'' for the exercise, 'v' for its variant; a string is used as is ('v2': a slot's second variant)."""
+    return variant if isinstance(variant, str) else "v" if variant else ""
 
 
 def picture(image, day, n, variant):
@@ -64,13 +75,13 @@ def picture(image, day, n, variant):
     src = image.replace(".png", ".webp")
     if number(src) == n:
         return src
-    dst = f"assets/K_{day}{n}{'v' if variant else ''}.webp"
+    dst = f"assets/K_{day}{n}{suffix(variant)}.webp"
     copies.append((src, dst, n))
     return dst
 
 
 def ex_id(day, n, variant):
-    return f"K{day}{n}{'v' if variant else ''}"
+    return f"K{day}{n}{suffix(variant)}"
 
 
 def reuse(src, day, n, sets, reps, rest, variant=False, **extra):
@@ -209,7 +220,8 @@ D3 = new("D3", "D", 4, "Cossack Squat (savo svoriu)", 3, "6 / pusė", 60,
 
 D = [
     heavy("C2", "D", 150, "Išlaiko visos nugaros ir kojų jėgą: tvirtas pagrindas kiekvienam judesiui."),
-    with_variants(reuse("A5v", "D", 2, 3, "5 / koja", 90), reuse("PA3", "D", 2, 3, "4 / koja", 75, True)),
+    with_variants(reuse("A5v", "D", 2, 3, "5 / koja", 90), reuse("PA3", "D", 2, 3, "4 / koja", 75, True),
+                  reuse("C1v2", "D", 2, 3, "6", 90, "v2")),  # 2026-12-10: prisoner jump squat
     with_variants(reuse("A10", "D", 3, 3, "25 s / pusė", 45, seconds=25, startSide="left"), D2v),
     with_variants(D3, reuse("C10v", "D", 4, 3, "45 s", 45, True)),
     with_variants(reuse("GD9", "D", 5, 3, "20 + 20 s / koja", 45), reuse("GD9v", "D", 5, 3, "5 + 5 / koja", 45, True)),
@@ -249,12 +261,13 @@ ST.update(
                     focus="klubams ir kulkšnims: žemesnė, tvirtesnė stovėsena"),
 )
 UPPER_A = [("hang", 45), ("doorway", 45), ("biceps", 30), ("eagle", 30), ("cross_body", 30), ("triceps", 30),
-           ("thread", 30), ("child", 45), ("wrist", 30)]
-LOWER_B = [("hip_flexor", 45), ("pigeon", 45), ("hamstring", 45), ("butterfly", 45), ("straddle", 45), ("calf", 30)]
+           ("thread", 30), ("child", 45), ("wrist", 30)] + PELVIS
+LOWER_B = [("hip_flexor", 45), ("pigeon", 45), ("hamstring", 45), ("butterfly", 45), ("straddle", 45),
+           ("calf", 30)] + PELVIS
 UPPER_C = [("hang", 45), ("bridge", 20), ("doorway", 45), ("eagle", 30), ("biceps", 30), ("cobra", 30),
-           ("thread", 30), ("child", 45), ("wrist", 30)]
+           ("thread", 30), ("child", 45), ("wrist", 30)] + PELVIS
 LOWER_D = [("deep_squat", 45), ("frog", 60), ("hip_flexor", 45), ("pigeon", 45), ("straddle", 60),
-           ("hamstring", 45), ("butterfly", 45)]
+           ("hamstring", 45), ("butterfly", 45)] + PELVIS
 
 
 def stretches(plan):

@@ -5,6 +5,11 @@ B day: chest, shoulders, triceps, thoracic rotation, wrists (punches, after pres
 C day: whole body.
 Dumbbell Chest Stretch, 2 min (his ask, 2026-11-27): leads the B list (instead of the doorway stretch) and the C list.
 make_hard_gym / make_karate_power copy these lists: hard-gym A + C, karate-power B + C.
+Hips and pelvis (his ask, 2026-12-10): at karate he could not sit upright in the hurdler straddle, the left side
+is worse. PELVIS (half saddle, 90/90 internal rotation, hurdler straddle on a pillow) ends EVERY day's list in all
+four programs; make_bodyweight.py imports S and PELVIS for its own lists.
+Pipeline: runs first (make_hard_gym / make_karate_power read these lists from the JSON); pictures of the three:
+tools/draw_mobility.py.
 """
 import json
 
@@ -24,7 +29,8 @@ S = {
                       description="Sėdėk tiesia nugara, padus suglausk ir pritrauk pėdas arčiau savęs. Alkūnėmis švelniai spausk kelius žemyn.",
                       focus="yoko geri ir kiba dachi"),
     "straddle": dict(name="Straddle Stretch", sides=1,
-                     description="Sėdėk kojas išskėtęs kuo plačiau, keliai į viršų. Lenkis pirmyn tiesia nugara, rankas slinkdamas grindimis.",
+                     description="Sėdėk kojas išskėtęs kuo plačiau, keliai į viršų. Lenkis pirmyn tiesia nugara, rankas slinkdamas grindimis."
+                                 " Nugara linksta – sėsk ant pagalvės: dubuo pasisuka į priekį ir tempia ten, kur reikia.",
                      focus="šoniniam špagatui ir aukštiems spyriams"),
     "calf": dict(name="Wall Calf Stretch", sides=2,
                  description="Rankomis atsiremk į sieną, galinė koja tiesi, kulnas prie grindų. Lėtai stumk klubus link sienos.",
@@ -61,13 +67,37 @@ S = {
     "cobra": dict(name="Cobra Stretch", sides=1,
                   description="Gulėk ant pilvo, delnai po pečiais. Stumk krūtinę aukštyn, klubai lieka ant grindų, pečiai žemyn nuo ausų.",
                   focus="presui ir klubų lenkiamiesiems po pilvo pratimų"),
+    # 2026-12-10: the three PELVIS stretches below
+    "half_saddle": dict(name="Half Saddle (koja atgal)", sides=2,
+                        description="Sėsk ant grindų: viena koja ištiesta priekyje, kita sulenkta atgal, pėda prie pat "
+                                    "klubo, pirštai tiesiai atgal. Atsiremk delnais už nugaros ir lėtai lenkis atgal, kol "
+                                    "tempia sulenktos kojos šlaunies priekį ir klubą. Sulenktos kojos kelis lieka ant "
+                                    "žemės. Spaudžia kelį – pasidėk pagalvę po sėdmenimis ir mažiau lenkis. Pradėk "
+                                    "kaire: ji kietesnė.",
+                        focus="šlaunies priekiui ir klubui: tai sulenktos kojos pusė to karate tempimo"),
+    "ir_9090": dict(name="90/90 Hip Stretch (vidinis sukimas)", sides=2,
+                    description="Sėsk 90/90: priekinė koja sulenkta 90° priešais tave, galinė – 90° į šoną, pėda už "
+                                "nugaros. Pasisuk į galinės kojos pusę, atsiremk delnais ir lėtai leisk galinį klubą link "
+                                "grindų, kol tempia galinio klubo šoną. Nugara tiesi, nesispausk per jėgą. Pradėk, kai už "
+                                "nugaros kairė koja.",
+                    focus="klubo vidiniam sukimui: be jo koja atgal nesusilenkia ir dubuo nesėda tiesiai"),
+    "hurdler": dict(name="Hurdler Straddle (ant pagalvės)", sides=2,
+                    description="Tas pats karate tempimas, tik lengviau: sėsk ant sulankstytos pagalvės, kad klubai būtų "
+                                "aukščiau už kelius. Viena koja sulenkta atgal (pėda prie klubo), kita ištiesta plačiai į "
+                                "šoną, pirštai į viršų. Delnais atsiremk už nugaros ir sėdėk tiesia nugara – kol kas to "
+                                "užtenka. Kai bus lengva, lenkis prie tiesios kojos, per vidurį ir prie sulenktos. Kas "
+                                "savaitę pagalvę pažemink. Pradėk kaire.",
+                    focus="dubeniui ir klubams: po kelių savaičių sėdėsi be pagalvės ir galėsi lenktis"),
 }
 
+# His ask 2026-12-10: these end EVERY day's list (upper-body days too) in all four programs, in this order.
+PELVIS = [("half_saddle", 45), ("ir_9090", 45), ("hurdler", 60)]
+
 DAYS = {
-    "A": [("hip_flexor", 45), ("pigeon", 45), ("hamstring", 45), ("butterfly", 45), ("straddle", 45), ("calf", 30)],
-    "B": [("db_chest", 120), ("cross_body", 30), ("triceps", 30), ("thread", 30), ("child", 45), ("wrist", 30)],
+    "A": [("hip_flexor", 45), ("pigeon", 45), ("hamstring", 45), ("butterfly", 45), ("straddle", 45), ("calf", 30)] + PELVIS,
+    "B": [("db_chest", 120), ("cross_body", 30), ("triceps", 30), ("thread", 30), ("child", 45), ("wrist", 30)] + PELVIS,
     "C": [("db_chest", 120), ("wgs", 30), ("hip_flexor", 30), ("pigeon", 30), ("hamstring", 45), ("cobra", 30),
-          ("child", 45), ("straddle", 45)],
+          ("child", 45), ("straddle", 45)] + PELVIS,
 }
 
 def main():
@@ -83,6 +113,7 @@ def main():
         print(day["id"], len(day["stretches"]), "stretches,", round(secs / 60, 1), "min")
     json.dump(data, open(PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print("unique stretches:", len(S))
+    print("wrote", PATH)
 
 
 if __name__ == "__main__":  # make_bodyweight.py imports S
