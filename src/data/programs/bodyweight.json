@@ -2,7 +2,7 @@
   "id": "bodyweight",
   "programName": "Karate Bodyweight 4x",
   "focus": "Savo kūnu + 1 sunkus pratimas: jėga be masės + lankstumas, 4 d./sav.",
-  "goal": "Savo kūnu (skersinis, guma, kamuolys) + vienas sunkus štangos pratimas dienos pradžioje, kad neprarastum jėgos: 3 sunkūs setai po 3–5. 4 dienos po ~70 min. Jėga be masės: sunkios versijos ir mažai kartojimų, setą baik 1–2 kartojimais prieš nesėkmę, traukimo daugiau nei stūmimo. Kiekvienos dienos gale tempimas: viršaus dienomis krūtinė, pečiai ir rankos, kad alkūnės lengviau susieitų, kojų dienomis klubai ir špagatas. Silpnesnė pusė pirma ir gauna papildomą setą. Ištvermė pabaigoje: A – kovos simuliacija 3 + 2 + 2 + 2 min šešėliu su burpiais, B – šešėlio serijos rankoms, C – šuolių intervalai. D be jų, ten ilgesnis tempimas.",
+  "goal": "Savo kūnu (skersinis, guma, kamuolys) + vienas sunkus štangos pratimas dienos pradžioje, kad neprarastum jėgos: 3 sunkūs setai po 3–5. 4 dienos po ~1 h 30–1 h 40 min su apšilimu ir tempimais. Jėga be masės: sunkios versijos ir mažai kartojimų, setą baik 1–2 kartojimais prieš nesėkmę, traukimo daugiau nei stūmimo. Kiekvienos dienos gale tempimas: viršaus dienomis krūtinė, pečiai ir rankos, kad alkūnės lengviau susieitų, kojų dienomis klubai ir špagatas. Silpnesnė pusė pirma ir gauna papildomą setą. Ištvermė pabaigoje: A – kovos simuliacija 3 + 2 + 2 + 2 min šešėliu su burpiais, B – šešėlio serijos rankoms, C – šuolių intervalai. D be jų, ten ilgesnis tempimas.",
   "days": [
     {
       "id": "A",
@@ -200,36 +200,11 @@
         },
         {
           "id": "KA5",
-          "name": "Band Face Pull",
-          "sets": 3,
-          "reps": "15",
-          "restSeconds": 45,
-          "image": "assets/K_A5.webp",
-          "description": "Guma pritvirtinta prie skersinio ar durų veido aukštyje. Laikyk galus, žingsnis atgal, rankos tiesios. Trauk gumą prie veido: alkūnės aukštai ir į šonus, rankos baigia prie ausų, mentės suspaustos. 2 s palaikyk, lėtai grąžink.",
-          "focus": "Pečių galas ir mentės: pečiai atgal ir sveiki, krūtinė nebetraukia jų į priekį.",
-          "variants": [
-            {
-              "id": "KA5v",
-              "name": "Band Pull-Apart",
-              "tag": "su guma",
-              "image": "assets/K_A5v.webp",
-              "description": "Ištiestomis rankomis laikyk gumą priešais krūtinę. Tempk ją į šonus, kol guma paliečia krūtinę, suspausk mentes ir lėtai grąžink.",
-              "focus": "Galinė delta ir mentės.",
-              "sets": 3,
-              "reps": "20",
-              "restSeconds": 45,
-              "noWeight": true
-            }
-          ],
-          "noWeight": true
-        },
-        {
-          "id": "KA6",
           "name": "Kova: pagrindinis laikas",
           "sets": 1,
           "reps": "3 min + burpiai",
           "restSeconds": 25,
-          "image": "assets/K_A6.webp",
+          "image": "assets/K_A5.webp",
           "description": "Kovos simuliacija pagal tavo kovos eigą (jei yra maišas – ant maišo). Laikmatis pats rodo, ką daryti, ir pypteli, kai keičiasi: 1-a minutė – pavieniai smūgiai, 10 s burpių max greičiu, 2-a minutė – serijos po 3–4, vėl 10 s burpių, 3-ia minutė – serijos po 5–6, paskutinės 30 s – be sustojimo, max jėga ir greitis, ir dar 10 s burpių. Po burpio iškart atgal į stovėseną. Tarp serijų rankos visada gynyboje, iškvėpk su kiekvienu smūgiu, pečiai atpalaiduoti. Po pagrindinio laiko – pratęsimai, kaip tavo kovose.",
           "focus": "Ištvermė: kovos tempas, net kai kvėpavimas jau dažnas.",
           "seconds": 210,
@@ -266,13 +241,13 @@
           ],
           "variants": [
             {
-              "id": "KA6v",
+              "id": "KA5v",
               "name": "Kova su kelių smūgiais",
               "tag": "keliai",
               "sets": 1,
               "reps": "3 min + keliai",
               "restSeconds": 25,
-              "image": "assets/K_A6v.webp",
+              "image": "assets/K_A5v.webp",
               "description": "Ta pati kovos eiga, bet vietoj burpių – 10 s kelių smūgių pakaitomis max greičiu, rankos gynyboje. Tarp serijų nuolat judi ant pirštų, kad kovos tempą išlaikytų ir kojos. Tarp serijų rankos visada gynyboje, iškvėpk su kiekvienu smūgiu, pečiai atpalaiduoti.",
               "focus": "Ištvermė: kojos neapsunksta per kovą.",
               "seconds": 210,
@@ -311,12 +286,12 @@
           ]
         },
         {
-          "id": "KA7",
+          "id": "KA6",
           "name": "Kova: pratęsimai",
           "sets": 3,
           "reps": "2 min + burpiai",
           "restSeconds": 25,
-          "image": "assets/K_A7.webp",
+          "image": "assets/K_A6.webp",
           "description": "Iškart po pagrindinio laiko: pratęsimai po 2 min, prieš kiekvieną 30 s pauzė, kaip laukiant teisėjų sprendimo. Laikmatis rodo eigą: 1-a minutė – serijos po 3–4, 10 s burpių, 2-a minutė – serijos po 5–6, paskutinės 30 s – be sustojimo, ir dar 10 s burpių. Tarp serijų rankos visada gynyboje, iškvėpk su kiekvienu smūgiu, pečiai atpalaiduoti. Ilgiausia kova: 3 + 2 + 2 + 2 = 9 min. Pradžioje tai žiauriai sunku – normalu. Jei krenta smūgių kokybė, pailgink poilsį prieš pratęsimus iki 60 s ir kas savaitę trumpink: 45 s, 30 s, vėliau 15 s.",
           "focus": "Ištvermė: jėgų užtenka ir pratęsimams, iki 9 min.",
           "seconds": 140,
@@ -345,13 +320,13 @@
           ],
           "variants": [
             {
-              "id": "KA7v",
+              "id": "KA6v",
               "name": "Pratęsimai su kelių smūgiais",
               "tag": "keliai",
               "sets": 3,
               "reps": "2 min + keliai",
               "restSeconds": 25,
-              "image": "assets/K_A7v.webp",
+              "image": "assets/K_A6v.webp",
               "description": "Pratęsimai po 2 min su 30 s pauze, ta pati eiga, bet vietoj burpių – 10 s kelių smūgių pakaitomis max greičiu. Tarp serijų nuolat judi ant pirštų. Pradžioje tai žiauriai sunku – normalu. Jei krenta smūgių kokybė, pailgink poilsį prieš pratęsimus iki 60 s ir kas savaitę trumpink: 45 s, 30 s, vėliau 15 s.",
               "focus": "Ištvermė: jėgų užtenka ir pratęsimams, iki 9 min.",
               "seconds": 140,
@@ -718,7 +693,7 @@
             {
               "id": "KB5v",
               "name": "Banded Roundhouse Kick",
-              "image": "assets/P_A5.webp",
+              "image": "assets/K_B5v.webp",
               "description": "Guma prie žemo stulpo ir ant kulkšnies. Kovinė stovėsena: greitas mawashi geri į pilvo aukštį ir iškart atgal į stovėseną. Svarbu greitis pirmyn ir atgal, ne aukštis. Kiekvienas kartojimas maksimaliu greičiu; kai greitis krenta, setą baik.",
               "focus": "Spyrio greitis: klubas ir kelias greičiau išmetami ir grąžinami.",
               "startSide": "left",
@@ -1619,7 +1594,7 @@
         {
           "id": "KD5",
           "name": "Mawashi + Uchi Knee Hold",
-          "image": "assets/K_D5.webp",
+          "image": "assets/G_D5.webp",
           "description": "Stovėk ant vienos kojos, rankos gynyboje. 20 s laikyk kelią iškeltą į šoną klubo aukštyje ir pasuktą kaip mawashi geri, blauzda lygiagreti grindims. Tada 20 s – kelias priekyje, patrauktas skersai kūno (uchi). Kelias kuo aukščiau, liemuo tiesus. Per sunku – lengvai prisilaikyk sienos.",
           "focus": "Aukštesni spyriai: klubo jėga spyrio pozicijose. Kairė silpnesnė, todėl pirma ir gauna papildomą setą.",
           "seconds": 40,
@@ -1643,7 +1618,7 @@
               "id": "KD5v",
               "name": "Mawashi + Uchi Knee Raises",
               "tag": "dinamiškai",
-              "image": "assets/K_D5v.webp",
+              "image": "assets/G_D5v.webp",
               "description": "Stovėk ant vienos kojos, rankos gynyboje. 5 kartus kelk kelią į šoną ir pasuk kaip mawashi geri, viršuje 2 s sulaikyk ir lėtai nuleisk. Tada 5 kartus kelk kelią priekyje skersai kūno (uchi), viršuje irgi 2 s.",
               "focus": "Klubo jėga ir valdymas spyrio pozicijose, kairė koja pirma.",
               "startSide": "left",

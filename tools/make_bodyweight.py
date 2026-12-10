@@ -27,6 +27,10 @@ His ask (2026-12-10): hips and pelvis are very tight (he could not sit upright i
 day's stretching ends with add_stretches.PELVIS, and the prisoner jump squat is D slot 2's second variant.
 Pipeline: add_stretches -> add_variants -> add_hips -> make_hard_gym -> make_karate_power -> make_bodyweight -> add_core.
 
+2026-12-10 cut, every day about 100 min at most with the warm-up and stretching (tools/day_time.py; his rule 1 h 40 -
+1 h 45): A without the band face pull (an accessory; the archer push-ups stay, he asked on 12-07 to keep them), ~100
+min; B, C and D were under 100 min already. by_id: tools/trim_mix.py, which still has the mix exercises cut from the mix.
+
 Usage:  py tools/make_bodyweight.py
 """
 import copy
@@ -34,6 +38,7 @@ import json
 import os
 import re
 
+import trim_mix
 from add_hips import warmup_for
 from add_stretches import PELVIS
 from add_stretches import S as STRETCHES
@@ -43,16 +48,16 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PROGRAMS = os.path.join(ROOT, "src", "data", "programs")
 OUT = os.path.join(PROGRAMS, "bodyweight.json")
 
-by_id = {}
-for _name in ("kyokushin-mix", "karate-power", "hard-gym"):
+by_id = trim_mix.by_id()
+for _name in ("karate-power", "hard-gym"):
     with open(os.path.join(PROGRAMS, _name + ".json"), encoding="utf-8") as f:
         for d in json.load(f)["days"]:
             for e in d["exercises"]:
                 for x in [e] + e.get("variants", []):
                     by_id[x["id"]] = x
 
-# Explosive Pull-Ups: karate's texts on the mix photo (rebadge finds no badge on karate's copy P_B7)
-EXPLOSIVE_PULL = dict(by_id["PB7"], image=by_id["B3"]["image"])
+# Explosive Pull-Ups: karate's texts on the mix photo (rebadge finds no badge on karate's copy P_B4)
+EXPLOSIVE_PULL = dict(by_id["PB4"], image=by_id["B3"]["image"])
 
 KEEP = ("name", "tag", "image", "description", "focus", "seconds", "sides", "startSide", "segments")
 BONUS_SETS = 1
@@ -145,11 +150,6 @@ A3 = new("A3", "A", 4, "Archer Push-Ups", 3, "5–8 / pusė", 90,
          "nusileidžia prie sulenktos rankos delno, tada stumk aukštyn, kitą kartą į kitą pusę. Kūnas tiesus kaip "
          "lenta. Pradėk dešine (silpnesnė krūtinė)." + STOP,
          "Stūmimo jėga mažai kartojimų: tvirtas smūgis be krūtinės masės.", startSide="right")
-A4 = new("A4", "A", 5, "Band Face Pull", 3, "15", 45,
-         "Guma pritvirtinta prie skersinio ar durų veido aukštyje. Laikyk galus, žingsnis atgal, rankos tiesios. Trauk "
-         "gumą prie veido: alkūnės aukštai ir į šonus, rankos baigia prie ausų, mentės suspaustos. 2 s palaikyk, "
-         "lėtai grąžink.",
-         "Pečių galas ir mentės: pečiai atgal ir sveiki, krūtinė nebetraukia jų į priekį.")
 EXPLOSIVE_PUSH = "Kuo greičiau atsispirk, delnai atsiplėšia nuo žemės. Ne iki nesėkmės: kai greitis krenta, baik."
 
 A = [
@@ -157,7 +157,6 @@ A = [
     with_variants(A1, reuse(EXPLOSIVE_PULL, "A", 2, 3, "4–6", 120, True)),
     with_variants(A2, A2v),
     with_variants(A3, reuse("B6", "A", 4, 3, "5–6", 90, True, focus=EXPLOSIVE_PUSH)),
-    with_variants(A4, reuse("B7v", "A", 5, 3, "20", 45, True)),
 ]
 
 # ---- B: lower body, strength + kicks ------------------------------------------------------------------------------
@@ -183,7 +182,7 @@ B = [
     with_variants(B1, B1v),
     with_variants(B2, reuse("GD3", "B", 3, 3, "10–12 / koja", 60, True)),
     with_variants(reuse("B10v", "B", 4, 3, "5 / koja", 45), reuse("A10v", "B", 4, 3, "6 / pusė", 45, True)),
-    with_variants(reuse("B10", "B", 5, 3, "15 s / koja", 45), reuse("PA5", "B", 5, 3, "6 / koja", 60, True)),
+    with_variants(reuse("B10", "B", 5, 3, "15 s / koja", 45), reuse("PA4", "B", 5, 3, "6 / koja", 60, True)),
 ]
 
 # ---- C: upper body, speed (A's pairs the other way round) + core --------------------------------------------------
@@ -224,7 +223,7 @@ D = [
                   reuse("C1v2", "D", 2, 3, "6", 90, "v2")),  # 2026-12-10: prisoner jump squat
     with_variants(reuse("A10", "D", 3, 3, "25 s / pusė", 45, seconds=25, startSide="left"), D2v),
     with_variants(D3, reuse("C10v", "D", 4, 3, "45 s", 45, True)),
-    with_variants(reuse("GD9", "D", 5, 3, "20 + 20 s / koja", 45), reuse("GD9v", "D", 5, 3, "5 + 5 / koja", 45, True)),
+    with_variants(reuse("GD5", "D", 5, 3, "20 + 20 s / koja", 45), reuse("GD5v", "D", 5, 3, "5 + 5 / koja", 45, True)),
 ]
 
 # ---- Stretches: upper days chest, shoulders, arms; lower days hips and splits -------------------------------------
@@ -281,7 +280,7 @@ program = {
     "programName": "Karate Bodyweight 4x",
     "focus": "Savo kūnu + 1 sunkus pratimas: jėga be masės + lankstumas, 4 d./sav.",
     "goal": "Savo kūnu (skersinis, guma, kamuolys) + vienas sunkus štangos pratimas dienos pradžioje, kad neprarastum "
-            "jėgos: 3 sunkūs setai po 3–5. 4 dienos po ~70 min. Jėga be masės: sunkios versijos ir "
+            "jėgos: 3 sunkūs setai po 3–5. 4 dienos po ~1 h 30–1 h 40 min su apšilimu ir tempimais. Jėga be masės: sunkios versijos ir "
             "mažai kartojimų, setą baik 1–2 kartojimais prieš nesėkmę, traukimo daugiau nei stūmimo. Kiekvienos "
             "dienos gale tempimas: viršaus dienomis krūtinė, pečiai ir rankos, kad alkūnės lengviau susieitų, kojų "
             "dienomis klubai ir špagatas. Silpnesnė pusė pirma ir gauna papildomą setą.",

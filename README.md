@@ -68,7 +68,7 @@ Formatas:
 
 `variants` (nebūtina, iki 5): kiti to paties pratimo atlikimo būdai. Programa juos keičia pakaitomis: kiekvieną kartą darant tą pačią dieną imamas kitas variantas (pagal tai, kiek kartų diena jau buvo daryta), o prieš treniruotę ar iki pirmo seto variantą galima pakeisti ranka. Pagrindiniai kėlimai (Back Squat, Bench Press, Trap-Bar Deadlift, Push Press) variantų neturi, kad svoriai būtų palyginami. Variantų piešinius piešia `py tools/draw_variants.py`.
 
-Privaloma: `days`, kiekvienos dienos `exercises`, kiekvieno pratimo `name`, `sets` (1–20), `reps`. `restSeconds` numatytai 90. `image` gali rodyti į esamas nuotraukas (`assets/A_1.png` … `assets/C_9.png`) arba būti praleistas — tada rodoma kortelė su pavadinimu. Paskutinis svoris atsimenamas pagal pratimo pavadinimą, todėl tas pats pratimas kitoje programoje gauna tą patį „praeitą kartą“.
+Privaloma: `days`, kiekvienos dienos `exercises`, kiekvieno pratimo `name`, `sets` (1–20), `reps`. `restSeconds` numatytai 90. `image` gali rodyti į esamas nuotraukas (`assets/A_1.png` … `assets/C_8.png`) arba būti praleistas — tada rodoma kortelė su pavadinimu. Paskutinis svoris atsimenamas pagal pratimo pavadinimą, todėl tas pats pratimas kitoje programoje gauna tą patį „praeitą kartą“.
 
 ## Paleisti lokaliai
 
@@ -101,6 +101,6 @@ src/
   native.ts                Android: saugykla, poilsio timerio įskiepis, failų dalinimas
   hooks.ts                 timeris pagal laiko žymą, Wake Lock, garsas naršyklėje, install prompt, fullscreen
   screens/                 Home, Preview, Active (setas + poilsis), WeightDialog, Complete, History, Settings
-public/assets/             pratimų nuotraukos (WebP); A_9, B_7, B_9, C_9 piešia tools/draw_exercises.py
+public/assets/             pratimų nuotraukos (WebP); A_10, B_10, A_10v, B_10v piešia tools/draw_hips.py
 android/                   Capacitor Android projektas (RestTimer įskiepis, garso failas, ikonos)
 ```

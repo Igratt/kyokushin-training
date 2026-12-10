@@ -9,9 +9,12 @@ Ab Wheel variant's, renumbered). Where a program has it on two days, the second 
 so the bear plank comes every week although the variants alternate.
 
   karate-power   A bear | B dead bug (bear as its variant) | C bear   (it had the least core: one exercise a day)
-  kyokushin-mix  B bear                                              (A and C already have 3-4 core exercises)
+  kyokushin-mix  B bear                                              (A and C have their own core exercises)
   hard-gym       A bear | C dead bug (bear as its variant)
   bodyweight     C dead bug (bear as its variant) | D bear       (2026-12-06, made by make_bodyweight.py)
+
+2026-12-10: the mix is cut first (trim_mix.trim, every day <= 100 min); its core pictures are M_<day><n>[v].webp with
+ids M<day><n>, so they never overwrite a mix photo or take an id that the other programs reuse.
 
 Inserted after the strength and speed work, before the endurance finishers. Run after make_bodyweight.py; it runs
 add_endurance.py itself, because that one puts the finishers back behind the new exercise and renumbers them.
@@ -23,6 +26,7 @@ import json
 import os
 
 import add_endurance
+import trim_mix
 from draw_core import bear_plank
 from rebadge import rebadge
 
@@ -59,7 +63,7 @@ DEAD_BUG = dict(
 # program -> (id prefix, picture name, {day: (main, variant)})
 PLAN = {
     "karate-power": ("P", "P_{day}{n}{v}.webp", {"A": (BEAR, DEAD_BUG), "B": (DEAD_BUG, BEAR), "C": (BEAR, DEAD_BUG)}),
-    "kyokushin-mix": ("", "{day}_{n}{v}.webp", {"B": (BEAR, DEAD_BUG)}),
+    "kyokushin-mix": ("M", "M_{day}{n}{v}.webp", {"B": (BEAR, DEAD_BUG)}),
     "hard-gym": ("G", "G_{day}{n}{v}.webp", {"A": (BEAR, DEAD_BUG), "C": (DEAD_BUG, BEAR)}),
     "bodyweight": ("K", "K_{day}{n}{v}.webp", {"C": (DEAD_BUG, BEAR), "D": (BEAR, DEAD_BUG)}),
 }
@@ -78,6 +82,8 @@ def main():
         path = os.path.normpath(os.path.join(PROGRAMS, prog_id + ".json"))
         with open(path, encoding="utf-8") as f:
             prog = json.load(f)
+        if prog_id == "kyokushin-mix":
+            trim_mix.trim(prog, drop)
         added = []
         for day in prog["days"]:
             exercises = [e for e in day["exercises"] if e["name"] not in drop]

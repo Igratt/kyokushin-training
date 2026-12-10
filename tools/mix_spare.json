@@ -1,0 +1,392 @@
+{
+  "A4": {
+    "id": "A4",
+    "name": "Bulgarian Split Squat",
+    "sets": 4,
+    "reps": "8 / koja",
+    "restSeconds": 90,
+    "image": "assets/A_4.png",
+    "description": "Viena koja priekyje, kita užkelta ant suoliuko. Leiskis per priekinę koją ir laikyk liemenį stabilų.",
+    "focus": "Kontrolė ir vienos kojos stabilumas.",
+    "startSide": "left",
+    "bonusSets": 1,
+    "variants": [
+      {
+        "id": "A4v",
+        "name": "Goblet Reverse Lunge",
+        "tag": "kettlebell, atgal",
+        "sets": 4,
+        "reps": "8 / koja",
+        "restSeconds": 90,
+        "image": "assets/A_4v.webp",
+        "description": "Kettlebell laikyk prie krūtinės. Ženk viena koja atgal ir leiskis, kol galinis kelis beveik paliečia grindis, tada stumkis priekine koja į pradinę padėtį.",
+        "focus": "Liemuo vertikalus, priekinis kelis stabilus.",
+        "startSide": "left",
+        "bonusSets": 1
+      }
+    ]
+  },
+  "A5": {
+    "id": "A5",
+    "name": "Explosive Step-Up",
+    "sets": 4,
+    "reps": "5 / koja",
+    "restSeconds": 75,
+    "image": "assets/A_5.png",
+    "description": "Viena koja ant suoliuko ar dėžės, per ją stumkis aukštyn kuo greičiau. Viršuje gali pridėti kelio pakėlimą.",
+    "focus": "Greitis svarbiau už didelį svorį.",
+    "startSide": "left",
+    "bonusSets": 1,
+    "variants": [
+      {
+        "id": "A5v",
+        "name": "Split Squat Jump",
+        "tag": "šuoliai",
+        "sets": 3,
+        "reps": "5 / koja",
+        "restSeconds": 75,
+        "image": "assets/A_5v.webp",
+        "description": "Įtūpstas, priekinis kelis virš pėdos. Sprogstamai šok aukštyn, ore sukeisk kojas ir nusileisk į įtūpstą su kita koja priekyje.",
+        "focus": "Greitis ir minkštas nusileidimas."
+      }
+    ]
+  },
+  "A6": {
+    "id": "A6",
+    "name": "Standing Calf Raise",
+    "sets": 3,
+    "reps": "12–15",
+    "restSeconds": 60,
+    "image": "assets/A_6.png",
+    "description": "Atsistok ant pakylos krašto ir kelkis ant pirštų. Lėtai nusileisk žemyn, tada stipriai kilk aukštyn.",
+    "focus": "Pilna amplitudė, kontroliuotas nusileidimas.",
+    "variants": [
+      {
+        "id": "A6v",
+        "name": "Single-Leg Calf Raise",
+        "tag": "viena koja",
+        "sets": 4,
+        "reps": "10–12 / koja",
+        "restSeconds": 60,
+        "image": "assets/A_6v.webp",
+        "description": "Stovėk viena koja ant pakylos krašto, hantelį laikyk toje pačioje pusėje, kita ranka prisilaikyk. Lėtai nusileisk žemyn ir stipriai kilk ant pirštų.",
+        "focus": "Pilna amplitudė, pauzė viršuje.",
+        "startSide": "left",
+        "bonusSets": 1
+      }
+    ]
+  },
+  "A8": {
+    "id": "A8",
+    "name": "Pallof Press",
+    "sets": 3,
+    "reps": "10 / pusė",
+    "restSeconds": 50,
+    "image": "assets/A_8.png",
+    "description": "Stovėk šonu prie troso ar gumos ir stumk rankas pirmyn. Užduotis – neleisti liemeniui suktis.",
+    "focus": "Anti-rotation ir stabilumas.",
+    "variants": [
+      {
+        "id": "A8v",
+        "name": "Half-Kneeling Pallof Press (guma)",
+        "tag": "su guma, klūpint",
+        "sets": 3,
+        "reps": "10 / pusė",
+        "restSeconds": 50,
+        "image": "assets/A_8v.webp",
+        "description": "Klūpėk ant vieno kelio šonu į gumos tvirtinimą. Spausk rankas tiesiai priešais save, sulaikyk 2 s ir neleisk liemeniui pasisukti.",
+        "focus": "Anti-rotation, dubuo stabilus."
+      }
+    ]
+  },
+  "A9": {
+    "id": "A9",
+    "name": "Crunch",
+    "sets": 3,
+    "reps": "15–20",
+    "restSeconds": 45,
+    "image": "assets/A_9.webp",
+    "description": "Gulėk ant nugaros, keliai sulenkti, pėdos ant žemės. Lėtai kelk pečius nuo grindų įtempdamas presą, viršuje sustok sekundei ir kontroliuotai nusileisk. Kaklo netempk rankomis.",
+    "focus": "Trumpa, kontroliuota amplitudė, presas visą laiką įtemptas.",
+    "variants": [
+      {
+        "id": "A9v",
+        "name": "Weighted Crunch",
+        "tag": "su svoriu",
+        "sets": 3,
+        "reps": "12–15",
+        "restSeconds": 45,
+        "image": "assets/A_9v.webp",
+        "description": "Kaip įprastas crunch, tik ant krūtinės laikyk svorio diską ar hantelį. Kelk pečius kontroliuotai ir lėtai leiskis.",
+        "focus": "Trumpa amplitudė, kontrolė."
+      }
+    ]
+  },
+  "B4": {
+    "id": "B4",
+    "name": "Landmine Press",
+    "sets": 4,
+    "reps": "6–8 / ranka",
+    "restSeconds": 90,
+    "image": "assets/B_4.png",
+    "description": "Laikyk štangos galą prie peties ir spausk į viršų–į priekį. Stovėsena stabili, liemuo nekliba.",
+    "focus": "Spaudimas kampu ir core stabilumas.",
+    "startSide": "right",
+    "bonusSets": 1,
+    "variants": [
+      {
+        "id": "B4v",
+        "name": "Half-Kneeling Kettlebell Press",
+        "tag": "kettlebell, klūpint",
+        "sets": 4,
+        "reps": "6–8 / ranka",
+        "restSeconds": 90,
+        "image": "assets/B_4v.webp",
+        "description": "Klūpėk ant vieno kelio, kettlebell laikyk prie peties tos pusės, kur kelis ant žemės. Spausk tiesiai virš galvos, liemuo nekliba.",
+        "focus": "Įtemptas presas ir sėdmuo.",
+        "startSide": "right",
+        "bonusSets": 1
+      }
+    ]
+  },
+  "B5": {
+    "id": "B5",
+    "name": "Chest-Supported Row",
+    "sets": 3,
+    "reps": "8–10",
+    "restSeconds": 90,
+    "image": "assets/B_5.png",
+    "description": "Krūtine atsiremk į suolą ir trauk hantelius link savęs. Gale suspausk mentes ir lėtai nuleisk.",
+    "focus": "Viršutinė nugara ir mentės.",
+    "variants": [
+      {
+        "id": "B5v",
+        "name": "Landmine Row",
+        "tag": "landmine",
+        "sets": 3,
+        "reps": "8–10",
+        "restSeconds": 90,
+        "image": "assets/B_5v.webp",
+        "description": "Štangos galą įstatyk į landmine arba į kampą, ant kito galo uždėk diskus. Atsistok apžergęs štangą veidu į tvirtinimą, pasilenk tiesia nugara ir suimk štangos galą abiem rankomis po diskais (arba V rankena). Trauk prie apatinės krūtinės, viršuje suspausk mentes, lėtai nuleisk.",
+        "focus": "Viršutinė nugara kaip troso traukime, tik su štanga."
+      }
+    ]
+  },
+  "B6": {
+    "id": "B6",
+    "name": "Explosive Push-Ups",
+    "sets": 3,
+    "reps": "5",
+    "restSeconds": 75,
+    "image": "assets/B_6.png",
+    "description": "Leiskis į atsispaudimą ir tada stipriai stumkis nuo grindų taip, kad rankos atsiplėštų.",
+    "focus": "Maksimalus greitis, ne iki failure.",
+    "variants": [
+      {
+        "id": "B6v",
+        "name": "Banded Explosive Push-Ups",
+        "tag": "su guma",
+        "sets": 3,
+        "reps": "5",
+        "restSeconds": 75,
+        "image": "assets/B_6v.webp",
+        "description": "Gumą permesk per nugarą ir prispausk delnais prie grindų. Leiskis kontroliuotai ir sprogstamai stumkis aukštyn prieš gumos pasipriešinimą.",
+        "focus": "Greitas stūmimas, ne iki failure."
+      }
+    ]
+  },
+  "B7": {
+    "id": "B7",
+    "name": "Rear Delt Fly (hanteliai)",
+    "sets": 3,
+    "reps": "12–15",
+    "restSeconds": 60,
+    "image": "assets/B_7.webp",
+    "description": "Pasilenk per klubus su tiesia nugara, hanteliai kabo žemyn. Kelk rankas į šonus iki pečių lygio šiek tiek sulenktomis alkūnėmis, gale suspausk mentes ir lėtai nuleisk.",
+    "focus": "Galinė delta ir mentės, ne inercija.",
+    "variants": [
+      {
+        "id": "B7v",
+        "name": "Band Pull-Apart",
+        "tag": "su guma",
+        "sets": 3,
+        "reps": "15–20",
+        "restSeconds": 60,
+        "image": "assets/B_7v.webp",
+        "description": "Ištiestomis rankomis laikyk gumą priešais krūtinę. Tempk ją į šonus, kol guma paliečia krūtinę, suspausk mentes ir lėtai grąžink.",
+        "focus": "Galinė delta ir mentės."
+      }
+    ]
+  },
+  "B8": {
+    "id": "B8",
+    "name": "Cable Woodchopper",
+    "sets": 3,
+    "reps": "10 / pusė",
+    "restSeconds": 60,
+    "image": "assets/B_8.png",
+    "description": "Su trosu trauk rankeną įstrižai per kūną. Judesį pradeda liemuo ir presas, o ne vien rankos.",
+    "focus": "Kontroliuota rotacija.",
+    "variants": [
+      {
+        "id": "B8v",
+        "name": "Low-to-High Chop (kettlebell)",
+        "tag": "iš apačios į viršų",
+        "sets": 3,
+        "reps": "10 / pusė",
+        "restSeconds": 60,
+        "image": "assets/B_8v.webp",
+        "description": "Kettlebell abiem rankomis prie išorinės kairio kelio pusės, lengvas pritūpimas. Sukdamas klubus ir liemenį kelk jį įstrižai per kūną virš dešinio peties, galinė pėda pasisuka kartu. Lėtai grąžink tuo pačiu keliu.",
+        "focus": "Rotacija iš klubų, rankos tik laiko svorį."
+      }
+    ]
+  },
+  "B9": {
+    "id": "B9",
+    "name": "Plank",
+    "sets": 3,
+    "reps": "45–60 s",
+    "seconds": 50,
+    "restSeconds": 45,
+    "image": "assets/B_9.webp",
+    "description": "Atsiremk į alkūnes ir kojų pirštus, kūnas tiesus nuo galvos iki kulnų. Įtempk pilvą ir sėdmenis, neleisk klubams nukarti ar kilti.",
+    "focus": "Tiesi linija ir ramus kvėpavimas.",
+    "variants": [
+      {
+        "id": "B9v",
+        "name": "Side Plank",
+        "tag": "šoninė",
+        "sets": 3,
+        "reps": "40 s / pusė",
+        "restSeconds": 45,
+        "image": "assets/B_9v.webp",
+        "description": "Atsiremk į dilbį ir pėdos šoną, kūnas tiesus nuo galvos iki kulnų. Klubai aukštai, neleisk jiems nukristi.",
+        "focus": "Tiesi linija, įtemptas šonas.",
+        "seconds": 40,
+        "sides": 2
+      }
+    ]
+  },
+  "C4": {
+    "id": "C4",
+    "name": "Walking Lunges",
+    "sets": 4,
+    "reps": "8 / koja",
+    "restSeconds": 90,
+    "image": "assets/C_4.png",
+    "description": "Su hanteliais ženk didelį žingsnį į priekį, leiskis į įtūpstą ir keliauk tolyn išlaikydamas kontrolę.",
+    "focus": "Stabilus kelis ir liemuo.",
+    "startSide": "left",
+    "bonusSets": 1,
+    "variants": [
+      {
+        "id": "C4v",
+        "name": "Lateral Lunge",
+        "tag": "į šoną",
+        "sets": 4,
+        "reps": "8 / koja",
+        "restSeconds": 90,
+        "image": "assets/C_4v.webp",
+        "description": "Kettlebell laikyk prie krūtinės. Ženk plačiai į šoną ir leiskis ant tos kojos, kita lieka tiesi, tada stumkis atgal.",
+        "focus": "Visa pėda ant žemės, nugara tiesi.",
+        "startSide": "left",
+        "bonusSets": 1
+      }
+    ]
+  },
+  "C6": {
+    "id": "C6",
+    "name": "Medicine Ball Slam",
+    "sets": 4,
+    "reps": "5",
+    "restSeconds": 60,
+    "image": "assets/C_6.png",
+    "description": "Pakelk kamuolį virš galvos ir visa jėga trenk jį į grindis. Naudok visą kūną – pilvą, klubus ir rankas.",
+    "focus": "Sprogstamai, bet techniškai.",
+    "variants": [
+      {
+        "id": "C6v",
+        "name": "Rotational Med Ball Slam",
+        "tag": "į šoną",
+        "sets": 4,
+        "reps": "5 / pusė",
+        "restSeconds": 60,
+        "image": "assets/C_6v.webp",
+        "description": "Pakelk kamuolį virš galvos ir sukdamas liemenį trenk jį įstrižai į grindis šalia pėdos. Keisk puses.",
+        "focus": "Sprogstamai, jėga iš liemens."
+      }
+    ]
+  },
+  "C7": {
+    "id": "C7",
+    "name": "Side Plank Hip Lift",
+    "sets": 3,
+    "reps": "10–12 / pusė",
+    "restSeconds": 60,
+    "image": "assets/C_7s.webp",
+    "description": "Šoninė planka ant dilbio, alkūnė po petimi, pėdos viena ant kitos. Lėtai nuleisk klubus beveik iki grindų, tada kelk aukštai, kol kūnas tiesus. Pirma visi kartojimai viena puse, tada kita. Per sunku: atsiremk keliu, ne pėda.",
+    "focus": "Šoninis presas be jokio svorio rankose: trapecijos nedirba.",
+    "variants": [
+      {
+        "id": "C7v",
+        "name": "Plank Shoulder Taps",
+        "tag": "be svorio",
+        "sets": 3,
+        "reps": "10 / pusė",
+        "restSeconds": 60,
+        "image": "assets/C_7v.webp",
+        "description": "Aukšta planka ant ištiestų rankų, pėdos šiek tiek plačiau nei klubai. Lėtai pakelk vieną ranką ir paliesk priešingą petį, tada kitą. Klubai nesisuka ir nesisupa. Per sunku: pėdas statyk plačiau.",
+        "focus": "Pilvas laiko kūną nejudantį, jokio svorio rankose."
+      }
+    ]
+  },
+  "C9": {
+    "id": "C9",
+    "name": "Bicycle Crunch",
+    "sets": 3,
+    "reps": "12 / pusė",
+    "restSeconds": 45,
+    "image": "assets/C_9.webp",
+    "description": "Gulėk ant nugaros, rankos prie smilkinių. Traukdamas vieną kelį prie krūtinės suk liemenį ir priešingą alkūnę link kelio, tada keisk puses lėtai ir kontroliuotai.",
+    "focus": "Sukimas iš liemens, ne iš kaklo.",
+    "variants": [
+      {
+        "id": "C9v",
+        "name": "Russian Twist",
+        "tag": "su kamuoliu",
+        "sets": 3,
+        "reps": "12 / pusė",
+        "restSeconds": 45,
+        "image": "assets/C_9v.webp",
+        "description": "Sėdėk atsilošęs, kojos pakeltos arba ant grindų. Kamuolį sukdamas liemenį lietink prie grindų tai vienoje, tai kitoje pusėje.",
+        "focus": "Sukimas iš liemens, nugara tiesi."
+      }
+    ]
+  },
+  "C10": {
+    "id": "C10",
+    "name": "Cossack Squat (kettlebell)",
+    "sets": 4,
+    "reps": "6 / pusė",
+    "restSeconds": 60,
+    "startSide": "left",
+    "image": "assets/C_10.webp",
+    "description": "Kettlebell prie krūtinės, plačiai išsižergk. Leiskis ant vienos kojos kuo žemiau, kita tiesi, pirštai į viršų. Kulnas prie žemės, krūtinė pakelta.",
+    "focus": "Dubens mobilumas su svoriu: jėga amplitudės gale.",
+    "variants": [
+      {
+        "id": "C10v",
+        "name": "Kiba Dachi Hold",
+        "tag": "kūno svoris",
+        "sets": 3,
+        "reps": "45 s",
+        "seconds": 45,
+        "restSeconds": 45,
+        "image": "assets/C_10v.webp",
+        "description": "Plati stovėsena, pėdos lygiagrečios, šlaunys beveik lygiagrečios žemei. Keliai stumiami į išorę virš pėdų, kumščiai prie klubų, nugara tiesi. Laikyk ir ramiai kvėpuok.",
+        "focus": "Karatė stovėsena: klubų ir šlaunų jėga be svorio."
+      }
+    ],
+    "bonusSets": 1
+  }
+}

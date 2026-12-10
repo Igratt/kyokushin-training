@@ -2,14 +2,17 @@
 Hard Gym G_<day><n>v.webp and karate power P_<day><n>v.webp. Two panels each, same mannequin style.
 
 Usage:  py tools/draw_more.py [name ...]     (no names = all)
+
+2026-12-10: the variants of the exercises cut from Hard Gym A and C and from karate power B and C are gone
+(make_hard_gym.py, make_karate_power.py); the banded front kick moved up to A4.
 """
 import math
 import sys
 
 import draw_stretches as ds
 from draw_exercises import ACCENT, W, Pic, centered, go, side_figure
-from draw_variants import (CX, EQUIP, EQUIP_HI, GREY, along, ball, band, cable, db_end, front, kettlebell, limb,
-                           lying_view, post, pulley, pushup, rect, shadow, side, stand_front, standing_view)
+from draw_variants import (CX, EQUIP_HI, GREY, along, band, cable, front, post, pulley, pushup, rect, shadow, side,
+                           standing_view)
 
 ACC = dict(ACCENT, D=(168, 85, 247))
 
@@ -23,99 +26,6 @@ def db_line(pic, hand, ang, col):
 
 
 # ------------------------------------------------------------------ Hard Gym
-def ga4v():
-    """Dumbbell floor press: lying on the floor, knees bent, elbows touch the floor at the bottom."""
-    pic, acc = Pic(), ACC["A"]
-    for i in range(2):
-        lying_view(pic, i, 1.25)
-        hip, sh = (136, 280), (82, 280)
-        n_knee, n_ankle = limb(hip, (192, 290), 44, 44, (170, 236))
-        f_knee, f_ankle = limb(hip, (186, 291), 44, 44, (164, 238))
-        if i == 0:
-            n_elbow, n_hand = (104, 288), (106, 262)
-        else:
-            n_elbow, n_hand = (88, 254), (90, 228)
-        f_elbow, f_hand = (n_elbow[0] - 3, n_elbow[1] + 1), (n_hand[0] - 3, n_hand[1] + 1)
-        db_end(pic, f_hand, acc)
-        j = dict(hip=hip, sh=sh, head=(62, 279), n_knee=n_knee, n_ankle=n_ankle, n_toe=go(n_ankle, 0, 18),
-                 f_knee=f_knee, f_ankle=f_ankle, f_toe=go(f_ankle, 0, 18), f_sh=(79, 282), n_elbow=n_elbow,
-                 n_hand=n_hand, f_elbow=f_elbow, f_hand=f_hand)
-        side_figure(pic, j)
-        db_end(pic, n_hand, acc)
-        if i:
-            pic.arrow((114, 266), (122, 244), (110, 224), acc)
-        pic.caption("1 · Alkūnės liečia grindis" if not i else "2 · Spausk abu aukštyn")
-    pic.badge(4)
-    pic.save("G_A4v.webp")
-
-
-def ga5v():
-    """Inverted row: under a bar at hip height, heels on the floor, body straight, chest to the bar."""
-    pic, acc = Pic(), ACC["A"]
-    bar, ankle = (96, 196), (226, 290)
-    for i in range(2):
-        standing_view(pic, i, 1.1)
-        rect(pic, 102, 196, 110, 300, EQUIP)
-        sh = (90, 252) if i == 0 else (100, 212)
-        hip = along(sh, ankle, 54)
-        knee = along(hip, ankle, 44)
-        ang = math.degrees(math.atan2(-(sh[1] - ankle[1]), sh[0] - ankle[0]))
-        if i == 0:
-            n_elbow, n_hand = along(sh, bar, 30), bar
-        else:
-            n_elbow, n_hand = limb(sh, bar, 30, 27, (sh[0] + 34, sh[1] + 14))
-        f_ankle = (ankle[0] + 2, ankle[1] + 2)
-        j = dict(hip=hip, sh=sh, head=go(sh, ang, 20), n_knee=knee, n_ankle=ankle, n_toe=go(ankle, 90, 14),
-                 f_knee=(knee[0], knee[1] + 3), f_ankle=f_ankle, f_toe=go(f_ankle, 90, 14), f_sh=(sh[0] - 2, sh[1] + 3),
-                 n_elbow=n_elbow, n_hand=n_hand, f_elbow=(n_elbow[0] - 2, n_elbow[1] + 3),
-                 f_hand=(n_hand[0] - 1, n_hand[1] + 2))
-        side_figure(pic, j)
-        pic.dot(bar, 6, GREY)
-        if i:
-            pic.arrow((sh[0] + 26, sh[1] + 40), (sh[0] + 34, sh[1] + 20), (sh[0] + 22, sh[1] + 4), acc)
-        pic.caption("1 · Kūnas tiesus, rankos tiesios" if not i else "2 · Krūtinę prie skersinio")
-    pic.badge(5)
-    pic.save("G_A5v.webp")
-
-
-def ga6v():
-    """Band lateral raise, front view (no low cable at his gym, 2026-11-20): the band under the right foot, the left
-    hand crosses in front and rises."""
-    pic, acc = Pic(), ACC["A"]
-    for i in range(2):
-        standing_view(pic, i, 1.1)
-        if i == 0:
-            h = stand_front(pic, (CX + 14, 218), (CX + 34, 212), l_elbow=(4, 4), r_elbow=(6, 0))
-        else:
-            h = stand_front(pic, (CX - 80, 166), (CX + 34, 212), l_elbow=(-2, -8), r_elbow=(6, 0))
-        band(pic, [(CX + 14, 296), h["lh"]])
-        pic.dot(h["lh"], 4.5, GREY)
-        if i:
-            pic.arrow((CX - 14, 226), (CX - 62, 222), (CX - 78, 186), acc)
-        pic.caption("1 · Guma po kita koja, prie klubo" if not i else "2 · Kelk į šoną iki peties")
-    pic.badge(6)
-    pic.save("G_A6v.webp")
-
-
-def ga7v():
-    """Hammer curl: neutral grip (thumb up), elbow at the side."""
-    pic, acc = Pic(), ACC["A"]
-    for i in range(2):
-        standing_view(pic, i, 1.1)
-        j = side((124, 204), (128, 292), (122, 292), (128, 258), (122, 260), elbow=(-4, 0), f_elbow=(-4, 0))
-        sh = j["sh"]
-        elbow = (sh[0] + 2, sh[1] + 30)
-        hand = (sh[0] + 4, sh[1] + 57) if i == 0 else go(elbow, 64, 27)
-        j.update(n_elbow=elbow, n_hand=hand)
-        side_figure(pic, j)
-        db_line(pic, hand, 0 if i == 0 else -26, acc)
-        if i:
-            pic.arrow((elbow[0] + 36, elbow[1] + 24), (elbow[0] + 44, elbow[1] - 4), (elbow[0] + 26, elbow[1] - 24), acc)
-        pic.caption("1 · Delnas į šoną" if not i else "2 · Lenk, nykštys į viršų")
-    pic.badge(7)
-    pic.save("G_A7v.webp")
-
-
 def gc2v():
     """Weighted push-up: a plate on the upper back, chest to the floor."""
     pic, acc = Pic(), ACC["C"]
@@ -133,25 +43,6 @@ def gc2v():
         pic.caption("1 · Svoris ant nugaros" if not i else "2 · Krūtinė prie grindų")
     pic.badge(2)
     pic.save("G_C2v.webp")
-
-
-def gc7v():
-    """Overhead dumbbell triceps extension: both hands on one dumbbell, elbows up and still."""
-    pic, acc = Pic(), ACC["C"]
-    for i in range(2):
-        standing_view(pic, i, 1.1)
-        j = side((124, 206), (128, 292), (122, 292), (128, 258), (122, 260), elbow=(-4, 0), f_elbow=(-4, 0))
-        sh = j["sh"]
-        elbow = (sh[0] + 6, sh[1] - 30)
-        hand = (elbow[0] - 18, elbow[1] + 20) if i == 0 else (elbow[0] + 1, elbow[1] - 27)
-        j.update(n_elbow=elbow, n_hand=hand, f_elbow=(elbow[0] - 3, elbow[1] + 1), f_hand=(hand[0] - 2, hand[1] + 1))
-        side_figure(pic, j)
-        db_line(pic, (hand[0], hand[1] + (8 if i == 0 else -6)), 90, acc)
-        if i:
-            pic.arrow((elbow[0] + 22, elbow[1] + 2), (elbow[0] + 28, elbow[1] - 18), (elbow[0] + 12, elbow[1] - 34), acc)
-        pic.caption("1 · Hantelis už galvos" if not i else "2 · Tiesk rankas aukštyn")
-    pic.badge(7)
-    pic.save("G_C7v.webp")
 
 
 # ------------------------------------------------------------------ karate power
@@ -199,7 +90,7 @@ def pa3v():
     pic.save("P_A3v.webp")
 
 
-def pa5v():
+def pa4v():
     """Banded front kick (mae geri): band from a low post behind to the kicking ankle."""
     pic, acc = Pic(), ACC["A"]
     for i in range(2):
@@ -221,8 +112,8 @@ def pa5v():
             side_figure(pic, j)
             pic.arrow((156, 236), (194, 226), (230, 214), acc)
             pic.caption("2 · Greitas mae geri ir atgal")
-    pic.badge(5)
-    pic.save("P_A5v.webp")
+    pic.badge(4)
+    pic.save("P_A4v.webp")
 
 
 def pb1v():
@@ -240,28 +131,6 @@ def pb1v():
             pic.caption("2 · 10 s greitų tiesių smūgių")
     pic.badge(1)
     pic.save("P_B1v.webp")
-
-
-def pb3v():
-    """Med ball chest pass: two hands at the chest, explosive push into the wall."""
-    pic, acc = Pic(), ACC["B"]
-    for i in range(2):
-        standing_view(pic, i)
-        if i == 0:
-            j = side((116, 210), (146, 290), (90, 290), (150, 166), (146, 168), torso_ang=94, head_ang=88,
-                     knee=(14, 0), elbow=(-8, 18), f_elbow=(-8, 18))
-            side_figure(pic, j)
-            ball(pic, (j["n_hand"][0] + 12, j["n_hand"][1] - 4), 14)
-            pic.caption("1 · Kamuolys prie krūtinės")
-        else:
-            j = side((124, 208), (154, 290), (98, 286), (196, 154), (192, 156), torso_ang=80, head_ang=78,
-                     knee=(16, 0), f_toe=-30, elbow=(0, 8), f_elbow=(0, 8))
-            side_figure(pic, j)
-            ball(pic, (228, 150), 14)
-            pic.arrow((150, 120), (186, 106), (214, 120), acc)
-            pic.caption("2 · Stumk abiem rankom")
-    pic.badge(3)
-    pic.save("P_B3v.webp")
 
 
 def pc1v():
@@ -286,28 +155,6 @@ def pc1v():
     pic.save("P_C1v.webp")
 
 
-def pc3v():
-    """Single-arm kettlebell swing: one hand on the bell, the free arm follows at the side."""
-    pic, acc = Pic(), ACC["C"]
-    for i in range(2):
-        standing_view(pic, i)
-        if i == 0:
-            j = side((104, 214), (126, 290), (120, 290), (128, 262), (96, 248), torso_ang=36, head_ang=28,
-                     knee=(22, 0), elbow=(0, 0), f_elbow=(-6, 6))
-            side_figure(pic, j)
-            kettlebell(pic, j["n_hand"], acc, off=(-4, 12))
-            pic.caption("1 · Viena ranka, klubai atgal")
-        else:
-            j = side((128, 206), (130, 290), (124, 290), (188, 152), (140, 236), torso_ang=92, head_ang=90,
-                     knee=(6, 0), elbow=(4, 0), f_elbow=(-4, 8))
-            side_figure(pic, j)
-            kettlebell(pic, j["n_hand"], acc, off=(14, -2))
-            pic.arrow((96, 236), (110, 214), (132, 206), acc)
-            pic.caption("2 · Klubų smūgis, kita ranka laisva")
-    pic.badge(3)
-    pic.save("P_C3v.webp")
-
-
 
 def hip_release():
     """Left hip (psoas) release: lying face down, a soft block under the left hip bone and the lower belly.
@@ -326,8 +173,7 @@ def hip_release():
     pic.save("R_hip_release.webp")
 
 
-ALL = dict(ga4v=ga4v, ga5v=ga5v, ga6v=ga6v, ga7v=ga7v, gc2v=gc2v, gc7v=gc7v, pa1v=pa1v, pa3v=pa3v, pa5v=pa5v,
-           pb1v=pb1v, pb3v=pb3v, pc1v=pc1v, pc3v=pc3v, hip_release=hip_release)
+ALL = dict(gc2v=gc2v, pa1v=pa1v, pa3v=pa3v, pa4v=pa4v, pb1v=pb1v, pc1v=pc1v, hip_release=hip_release)
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or ALL):

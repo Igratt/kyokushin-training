@@ -8,14 +8,20 @@ speed (an extension: 3-4, then 5-6, the last 30 s non-stop); after every minute 
 speed (his ask, same day), alternating knees in the variant; the app's timer runs these parts itself (field segments). Always after the speed/strength work, before the automatic
 hip release; every finisher has a variant (alternates like the rest).
 
-  karate-power   A legs Tabata 8 + rounds 3 | B punch-outs 3 + heavy guard 2 + rounds 3 | C fight 3 min + 3 x 2 min
-  kyokushin-mix  A legs Tabata 6 + rounds 3 | B punch-outs 2 + rounds 3                  | C fight 3 min + 1 x 2 min
-  hard-gym       A fight 3 min + 3 x 2 min | B punch-outs 3 (lower day, arms fresh) | C Tabata 8 + rounds 3 (upper
-                 day, legs fresh) | D rounds 3 (long hip day)
+  karate-power   A rounds 3 | B rounds 3 | C fight 3 min + 3 x 2 min
+  kyokushin-mix  A rounds 3 | B rounds 3 | C fight 3 min + 1 x 2 min
+  hard-gym       A fight 3 min + 3 x 2 min | B punch-outs 3 (lower day, arms fresh) | C rounds 3 | D rounds 3
+  bodyweight     A fight 3 min + 3 x 2 min | B shadow series 3 | C Tabata 8
+
+2026-12-10, one finisher a day: his days had grown to almost 3 hours, his rule is 1 h 40 - 1 h 45 with everything
+(tools/day_time.py). Where a day had two, the rounds or the fight stay (his requests); the jump-squat intervals,
+punch-outs and guard hold of those days went. The mix's pictures and ids are M_<day><n>[v].webp and M<day><n>
+(tools/trim_mix.py).
 
 Rounds (2026-11-25): he now trains karate only 1-2 times a week and noticed that the arms burn and the stamina dropped
 compared with karate alone. He chose 3 x 3 min heavy-bag rounds (1 min rest, as in a class) at a pace he holds all
-round, on two days of every program, after the finishers above (he does them and the load is right, so they stay).
+round, on two days of every program, after the other finishers (he did them and the load was right, so they stayed
+until the 2026-12-10 cut).
 Each round runs like his fight (his correction, same day): minute 1 single strikes, 2 combinations, 3 combinations of
 6-8 strikes, the last 30 s non-stop. Variant: jump rope + shadow fighting, the last 30 s non-stop too.
 
@@ -71,7 +77,7 @@ KINDS = {
                          "savaitę per 20 s padaryk bent vienu daugiau.",
              focus="Ištvermė: kojos neapsunksta per kovą ir pratęsimus."),
         dict(name="Kick Intervals", tag="spyriai", reps="20 s", seconds=20, rest=SHORT, noWeight=True,
-             copy="P_A5.webp",
+             copy="P_A4.webp",  # karate-power's banded roundhouse kick
              description="Intervalai su spyriais: 20 s kuo greičiau pakaitomis žemi ir vidutiniai mawashi geri kaire ir "
                          "dešine, 10 s poilsio, ir taip visus setus. Rankos gynyboje, atraminė koja ant pirštų, po "
                          "kiekvieno spyrio koja grįžta į stovėseną. Guma nebūtina, su ja sunkiau.",
@@ -169,24 +175,19 @@ KINDS["shadow"] = (
 # program -> (id prefix, picture name, {day: [(kind, sets), ...]}, (pattern, new) in the goal or None, goal sentence)
 PLAN = {
     "karate-power": ("P", "P_{day}{n}{v}.webp",
-                     {"A": [("tabata", 8), ("rounds", 3)], "B": [("punchout", 3), ("guard", 2), ("rounds", 3)],
-                      "C": [("fight", 1), ("ext", 3)]},
-                     (r"3 dienos po ~[\d–]+ min", "3 dienos po ~70–80 min"),  # with the core work (add_core.py)
-                     MARK + ": A – šuolių intervalai ir raundai su maišu, B – smūgiai su hanteliais, sunki gynyba ir "
-                     "raundai su maišu, C – kovos simuliacija 3 + 2 + 2 + 2 min. Visada po greičio darbo, kad kovoje "
-                     "rankos ir kojos neužsirūgštų."),
-    "kyokushin-mix": ("", "{day}_{n}{v}.webp",
-                      {"A": [("tabata", 6), ("rounds", 3)], "B": [("punchout", 2), ("rounds", 3)],
-                       "C": [("fight", 1), ("ext", 1)]},
+                     {"A": [("rounds", 3)], "B": [("rounds", 3)], "C": [("fight", 1), ("ext", 3)]},
+                     None,  # the whole day's time is in make_karate_power.py's goal (2026-12-10, day_time.py)
+                     MARK + ": A ir B – raundai su maišu, C – kovos simuliacija 3 + 2 + 2 + 2 min. Visada po greičio "
+                     "darbo, kad kovoje rankos ir kojos neužsirūgštų."),
+    "kyokushin-mix": ("M", "M_{day}{n}{v}.webp",
+                      {"A": [("rounds", 3)], "B": [("rounds", 3)], "C": [("fight", 1), ("ext", 1)]},
                       None,
-                      MARK + ": A – šuolių intervalai ir raundai su maišu, B – smūgiai su hanteliais ir raundai su "
-                      "maišu, C – kova 3 + 2 min."),
+                      MARK + ": A ir B – raundai su maišu, C – kova 3 + 2 min."),
     "hard-gym": ("G", "G_{day}{n}{v}.webp",
-                 {"A": [("fight", 1), ("ext", 3)], "B": [("punchout", 3)], "C": [("tabata", 8), ("rounds", 3)],
-                  "D": [("rounds", 3)]},
+                 {"A": [("fight", 1), ("ext", 3)], "B": [("punchout", 3)], "C": [("rounds", 3)], "D": [("rounds", 3)]},
                  None,
                  MARK + ", kad per pertrauką nedingtų karatė kondicija: A – kovos simuliacija 3 + 2 + 2 + 2 min, "
-                 "B – smūgiai su hanteliais, C – šuolių intervalai ir raundai su maišu, D – raundai su maišu."),
+                 "B – smūgiai su hanteliais, C ir D – raundai su maišu."),
     "bodyweight": ("K", "K_{day}{n}{v}.webp",  # 2026-12-06, made by make_bodyweight.py
                    {"A": [("fight", 1), ("ext", 3)], "B": [("shadow", 3)], "C": [("tabata", 8)]},
                    None,

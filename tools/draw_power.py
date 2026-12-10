@@ -2,12 +2,14 @@
 front rack carry that replaced the farmer carry (public/assets/C_7r.webp). Two panels each, same mannequin style.
 
 Usage:  py tools/draw_power.py [name ...]     (no names = all)
+
+2026-12-10: the trap-bar jump, shot put and banded knee strike were cut (make_karate_power.py); the banded
+roundhouse kick moved up to A4.
 """
 import sys
 
 from draw_exercises import ACCENT, Pic, bezier, go, side_figure
-from draw_variants import (CX, EQUIP, EQUIP_HI, GREY, band, ball, front, joint, kettlebell, post, pulley, rect,
-                           shadow, side, standing_view)
+from draw_variants import CX, EQUIP, EQUIP_HI, band, front, kettlebell, post, pulley, rect, shadow, side, standing_view
 
 ACC = ACCENT
 
@@ -53,38 +55,7 @@ def pa3():
     pic.save("P_A3.webp")
 
 
-def trap_bar(pic, hands_y, cx, col):
-    pic.capsule((cx - 46, hands_y), (cx + 46, hands_y), 4.5, GREY)
-    for s in (-1, 1):
-        pic.capsule((cx + s * 48, hands_y - 16), (cx + s * 48, hands_y + 16), 10, col)
-        pic.capsule((cx + s * 58, hands_y - 13), (cx + s * 58, hands_y + 13), 8, col)
-
-
 def pa4():
-    """Trap-bar jump, front view: light trap bar, quarter squat, jump."""
-    pic, acc = Pic(), ACC["A"]
-    for i in range(2):
-        standing_view(pic, i)
-        if i == 0:
-            front(pic, (CX - 13, 226), (CX + 13, 226), (CX - 28, 176), (CX + 28, 176), (CX, 156), (CX - 18, 292),
-                  (CX + 18, 292), (CX - 36, 234), (CX + 36, 234), l_knee=(-16, 0), r_knee=(16, 0), l_elbow=(-4, 0),
-                  r_elbow=(4, 0))
-            trap_bar(pic, 238, CX, acc)
-            pic.caption("1 · Lengva štanga, pusiau pritūpk")
-        else:
-            up = 26
-            front(pic, (CX - 12, 206 - up), (CX + 12, 206 - up), (CX - 28, 152 - up), (CX + 28, 152 - up),
-                  (CX, 132 - up), (CX - 14, 290 - up), (CX + 14, 290 - up), (CX - 36, 212 - up), (CX + 36, 212 - up),
-                  l_elbow=(-4, 0), r_elbow=(4, 0))
-            trap_bar(pic, 216 - up, CX, acc)
-            shadow(pic, CX)
-            pic.arrow((CX + 78, 286), (CX + 86, 246), (CX + 78, 206), acc)
-            pic.caption("2 · Šok kuo aukščiau")
-    pic.badge(4)
-    pic.save("P_A4.webp")
-
-
-def pa5():
     """Banded roundhouse kick: band from a low post to the kicking ankle."""
     pic, acc = Pic(), ACC["A"]
     for i in range(2):
@@ -106,8 +77,8 @@ def pa5():
             side_figure(pic, j)
             pic.arrow((150, 262), (196, 248), (226, 202), acc)
             pic.caption("2 · Greitas mawashi geri ir atgal")
-    pic.badge(5)
-    pic.save("P_A5.webp")
+    pic.badge(4)
+    pic.save("P_A4.webp")
 
 
 def pb1():
@@ -127,28 +98,6 @@ def pb1():
         pic.arrow((168, 122), (196, 116), (226, 130), acc)
     pic.badge(1)
     pic.save("P_B1.webp")
-
-
-def pb3():
-    """Single-arm med ball shot put from the fighting stance."""
-    pic, acc = Pic(), ACC["B"]
-    for i in range(2):
-        standing_view(pic, i)
-        if i == 0:
-            j = side((114, 212), (150, 290), (82, 290), (130, 152), (150, 160), torso_ang=96, head_ang=86,
-                     knee=(18, 0), elbow=(-6, 18), f_elbow=(6, 18))
-            side_figure(pic, j)
-            ball(pic, (j["n_hand"][0] + 2, j["n_hand"][1] - 8), 13)
-            pic.caption("1 · Kamuolys prie peties")
-        else:
-            j = side((126, 208), (156, 290), (100, 282), (198, 136), (150, 166), torso_ang=74, head_ang=74,
-                     knee=(18, 0), f_toe=-40, elbow=(0, 10), f_elbow=(-6, 18))
-            side_figure(pic, j)
-            ball(pic, (222, 120), 13)
-            pic.arrow((140, 112), (172, 96), (204, 104), acc)
-            pic.caption("2 · Stumk sprogstamai, kaip smūgį")
-    pic.badge(3)
-    pic.save("P_B3.webp")
 
 
 def pc1():
@@ -197,33 +146,6 @@ def pc3():
     pic.save("P_C3.webp")
 
 
-def pc6():
-    """Banded knee strike (hiza geri): band from a low post behind to the knee."""
-    pic, acc = Pic(), ACC["C"]
-    for i in range(2):
-        standing_view(pic, i)
-        post(pic, 14, 220)
-        anchor = (14, 252)
-        pulley(pic, anchor)
-        if i == 0:
-            j = side((128, 206), (156, 290), (98, 290), (152, 150), (140, 154), torso_ang=86, head_ang=84,
-                     knee=(18, 0), elbow=(4, 18), f_elbow=(4, 18))
-            band(pic, [anchor, (60, 246), j["f_knee"]])
-            side_figure(pic, j)
-            pic.caption("1 · Guma ant kelio, galinė koja")
-        else:
-            hip = (128, 204)
-            fk, fa = joint(hip, (176, 214), 44, 44, (0, -30))
-            j = side(hip, (126, 290), (176, 214), (168, 146), (160, 150), torso_ang=96, head_ang=90,
-                     knee=(4, 0), f_knee=(0, -30), f_toe=-80, elbow=(-6, 18), f_elbow=(-6, 18))
-            band(pic, [anchor, (100, 230), j["f_knee"]])
-            side_figure(pic, j)
-            pic.arrow((150, 236), (182, 218), (198, 184), acc)
-            pic.caption("2 · Kelį sprogstamai aukštyn")
-    pic.badge(6)
-    pic.save("P_C6.webp")
-
-
 def c7r():
     """Kettlebell front rack carry, front view: bells at the chest, shoulders DOWN (not shrugged)."""
     pic, acc = Pic(), ACC["C"]
@@ -246,7 +168,7 @@ def c7r():
     pic.save("C_7r.webp")
 
 
-ALL = dict(pa1=pa1, pa3=pa3, pa4=pa4, pa5=pa5, pb1=pb1, pb3=pb3, pc1=pc1, pc3=pc3, pc6=pc6, c7r=c7r)
+ALL = dict(pa1=pa1, pa3=pa3, pa4=pa4, pb1=pb1, pc1=pc1, pc3=pc3, c7r=c7r)
 
 if __name__ == "__main__":
     for key in sys.argv[1:] or list(ALL):
