@@ -680,14 +680,14 @@
         {
           "id": "KB5",
           "name": "Standing Kick Hold",
-          "seconds": 15,
+          "seconds": 30,
           "sides": 2,
           "startSide": "left",
           "image": "assets/K_B5.webp",
           "description": "Stovėk tiesiai, rankos sargyboje. Pakelk tiesią koją priešais save kuo aukščiau, nesilenkdamas atgal, ir išlaikyk. Pradžioje gali prisilaikyti sienos.",
           "focus": "Aktyvus lankstumas: klubo lenkiamųjų jėga aukštiems spyriams.",
           "sets": 4,
-          "reps": "15 s / koja",
+          "reps": "30 s / koja",
           "restSeconds": 45,
           "variants": [
             {
@@ -1125,12 +1125,12 @@
               "name": "Bear Plank: rankos ir kojos",
               "tag": "iš seminaro",
               "sets": 3,
-              "reps": "1,5 min",
+              "reps": "2 min 20 s",
               "restSeconds": 55,
               "image": "assets/K_C6v.webp",
-              "description": "Pratimas iš kata seminaro. Rankos po pečiais kaip atsispaudimams, keliai sulenkti po klubais ir pakelti 2–3 cm nuo žemės, nugara tiesi. Visą laiką presas įtemptas ir korpusas nejuda: klubai nesisuka ir nekyla, net kai pakeli ranką ar koją. Laikmatis pats rodo eigą ir pypteli: 20 s tiesiog laikai, tada po 10 s dešinė ranka į priekį, kairė koja atgal, kairė ranka, dešinė koja. Paskutinė dalis – priešinga ranka ir koja kartu: pyptelėjus pakeli, 3 s laikai ir lėtai nuleidi, kitas pyptelėjimas – kita pusė. Kvėpuok ramiai, kvapo nesulaikyk. Jei keliai paliečia žemę, iškart vėl pakelk ir tęsk.",
+              "description": "Pratimas iš kata seminaro. Rankos po pečiais kaip atsispaudimams, keliai sulenkti po klubais ir pakelti 2–3 cm nuo žemės, nugara tiesi. Visą laiką presas įtemptas ir korpusas nejuda: klubai nesisuka ir nekyla, net kai pakeli ranką ar koją. Laikmatis pats rodo eigą ir pypteli: 20 s tiesiog laikai, tada po 15 s dešinė ranka į priekį, kairė koja atgal, kairė ranka, dešinė koja. Paskutinė dalis – priešinga ranka ir koja kartu, po du kartus kiekvieną pusę: pyptelėjus pakeli ir 15 s laikai, kitas pyptelėjimas – kita pusė. Kvėpuok ramiai, kvapo nesulaikyk. Jei keliai paliečia žemę, iškart vėl pakelk ir tęsk.",
               "focus": "Core: korpusas tvirtas ir nejuda, kai dirba rankos ir kojos, kaip smūgiuojant ir spiriant.",
-              "seconds": 96,
+              "seconds": 140,
               "noWeight": true,
               "segments": [
                 {
@@ -1139,43 +1139,35 @@
                 },
                 {
                   "label": "Dešinė ranka į priekį",
-                  "seconds": 10
+                  "seconds": 15
                 },
                 {
                   "label": "Kairė koja atgal",
-                  "seconds": 10
+                  "seconds": 15
                 },
                 {
                   "label": "Kairė ranka į priekį",
-                  "seconds": 10
+                  "seconds": 15
                 },
                 {
                   "label": "Dešinė koja atgal",
-                  "seconds": 10
+                  "seconds": 15
                 },
                 {
                   "label": "Dešinė ranka + kairė koja",
-                  "seconds": 6
+                  "seconds": 15
                 },
                 {
                   "label": "Kairė ranka + dešinė koja",
-                  "seconds": 6
+                  "seconds": 15
                 },
                 {
                   "label": "Dešinė ranka + kairė koja",
-                  "seconds": 6
+                  "seconds": 15
                 },
                 {
                   "label": "Kairė ranka + dešinė koja",
-                  "seconds": 6
-                },
-                {
-                  "label": "Dešinė ranka + kairė koja",
-                  "seconds": 6
-                },
-                {
-                  "label": "Kairė ranka + dešinė koja",
-                  "seconds": 6
+                  "seconds": 15
                 }
               ]
             }
@@ -1636,12 +1628,12 @@
           "id": "KD6",
           "name": "Bear Plank: rankos ir kojos",
           "sets": 3,
-          "reps": "1,5 min",
+          "reps": "2 min 20 s",
           "restSeconds": 55,
           "image": "assets/K_D6.webp",
-          "description": "Pratimas iš kata seminaro. Rankos po pečiais kaip atsispaudimams, keliai sulenkti po klubais ir pakelti 2–3 cm nuo žemės, nugara tiesi. Visą laiką presas įtemptas ir korpusas nejuda: klubai nesisuka ir nekyla, net kai pakeli ranką ar koją. Laikmatis pats rodo eigą ir pypteli: 20 s tiesiog laikai, tada po 10 s dešinė ranka į priekį, kairė koja atgal, kairė ranka, dešinė koja. Paskutinė dalis – priešinga ranka ir koja kartu: pyptelėjus pakeli, 3 s laikai ir lėtai nuleidi, kitas pyptelėjimas – kita pusė. Kvėpuok ramiai, kvapo nesulaikyk. Jei keliai paliečia žemę, iškart vėl pakelk ir tęsk.",
+          "description": "Pratimas iš kata seminaro. Rankos po pečiais kaip atsispaudimams, keliai sulenkti po klubais ir pakelti 2–3 cm nuo žemės, nugara tiesi. Visą laiką presas įtemptas ir korpusas nejuda: klubai nesisuka ir nekyla, net kai pakeli ranką ar koją. Laikmatis pats rodo eigą ir pypteli: 20 s tiesiog laikai, tada po 15 s dešinė ranka į priekį, kairė koja atgal, kairė ranka, dešinė koja. Paskutinė dalis – priešinga ranka ir koja kartu, po du kartus kiekvieną pusę: pyptelėjus pakeli ir 15 s laikai, kitas pyptelėjimas – kita pusė. Kvėpuok ramiai, kvapo nesulaikyk. Jei keliai paliečia žemę, iškart vėl pakelk ir tęsk.",
           "focus": "Core: korpusas tvirtas ir nejuda, kai dirba rankos ir kojos, kaip smūgiuojant ir spiriant.",
-          "seconds": 96,
+          "seconds": 140,
           "noWeight": true,
           "segments": [
             {
@@ -1650,43 +1642,35 @@
             },
             {
               "label": "Dešinė ranka į priekį",
-              "seconds": 10
+              "seconds": 15
             },
             {
               "label": "Kairė koja atgal",
-              "seconds": 10
+              "seconds": 15
             },
             {
               "label": "Kairė ranka į priekį",
-              "seconds": 10
+              "seconds": 15
             },
             {
               "label": "Dešinė koja atgal",
-              "seconds": 10
+              "seconds": 15
             },
             {
               "label": "Dešinė ranka + kairė koja",
-              "seconds": 6
+              "seconds": 15
             },
             {
               "label": "Kairė ranka + dešinė koja",
-              "seconds": 6
+              "seconds": 15
             },
             {
               "label": "Dešinė ranka + kairė koja",
-              "seconds": 6
+              "seconds": 15
             },
             {
               "label": "Kairė ranka + dešinė koja",
-              "seconds": 6
-            },
-            {
-              "label": "Dešinė ranka + kairė koja",
-              "seconds": 6
-            },
-            {
-              "label": "Kairė ranka + dešinė koja",
-              "seconds": 6
+              "seconds": 15
             }
           ],
           "variants": [

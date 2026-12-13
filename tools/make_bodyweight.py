@@ -182,7 +182,7 @@ B = [
     with_variants(B1, B1v),
     with_variants(B2, reuse("GD3", "B", 3, 3, "10–12 / koja", 60, True)),
     with_variants(reuse("B10v", "B", 4, 3, "5 / koja", 45), reuse("A10v", "B", 4, 3, "6 / pusė", 45, True)),
-    with_variants(reuse("B10", "B", 5, 3, "15 s / koja", 45), reuse("PA4", "B", 5, 3, "6 / koja", 60, True)),
+    with_variants(reuse("B10", "B", 5, 3, "30 s / koja", 45), reuse("PA4", "B", 5, 3, "6 / koja", 60, True)),
 ]
 
 # ---- C: upper body, speed (A's pairs the other way round) + core --------------------------------------------------

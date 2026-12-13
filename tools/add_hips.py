@@ -97,7 +97,7 @@ HIP_EXERCISE = {
               image="assets/A_10.webp",
               description="Šoninė planka ant dilbio: viršutinės kojos vidinė pusė ant suolo, apatinė koja laisva po suolu. Pakelk klubus, kad kūnas būtų tiesus, ir išlaikyk. Per sunku: dėk ant suolo kelį, ne pėdą.",
               focus="Pritraukiamieji raumenys: stabilesnis dubuo, mažiau kirkšnies traumų.", variants=[HIP_VARIANT["A"]]),
-    "B": dict(id="B10", name="Standing Kick Hold", sets=3, reps="15 s / koja", seconds=15, sides=2, restSeconds=45,
+    "B": dict(id="B10", name="Standing Kick Hold", sets=3, reps="30 s / koja", seconds=30, sides=2, restSeconds=45,
               startSide="left", image="assets/B_10.webp",
               description="Stovėk tiesiai, rankos sargyboje. Pakelk tiesią koją priešais save kuo aukščiau, nesilenkdamas atgal, ir išlaikyk. Pradžioje gali prisilaikyti sienos.",
               focus="Aktyvus lankstumas: klubo lenkiamųjų jėga aukštiems spyriams.", variants=[HIP_VARIANT["B"]]),

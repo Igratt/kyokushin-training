@@ -55,10 +55,23 @@ export default function History(p: Props) {
         {programNameOf(rec) && <p className="muted small">{programNameOf(rec)}</p>}
         {rec.stretched && <p className="small saved-note">✓ Tempimas atliktas</p>}
         <div className="stats">
-          <div className="stat">
-            <div className="h-display stat-num">{formatDuration(rec.durationSec)}</div>
-            <div className="muted small">trukmė</div>
-          </div>
+          {rec.totalSec !== undefined ? (
+            <>
+              <div className="stat">
+                <div className="h-display stat-num">{formatDuration(rec.workSec ?? rec.durationSec)}</div>
+                <div className="muted small">treniruotė</div>
+              </div>
+              <div className="stat">
+                <div className="h-display stat-num">{formatDuration(rec.totalSec)}</div>
+                <div className="muted small">viskas kartu</div>
+              </div>
+            </>
+          ) : (
+            <div className="stat">
+              <div className="h-display stat-num">{formatDuration(rec.durationSec)}</div>
+              <div className="muted small">trukmė</div>
+            </div>
+          )}
           <div className="stat">
             <div className="h-display stat-num">
               {rec.totalSetsDone}/{rec.totalSetsPlanned}
@@ -110,7 +123,7 @@ export default function History(p: Props) {
                     {formatDate(r.finishedAt)} {status(r)}
                   </span>
                   <span className="muted small">
-                    {formatDuration(r.durationSec)} · {r.totalSetsDone}/{r.totalSetsPlanned} setų
+                    {r.totalSec !== undefined ? `${formatDuration(r.workSec ?? r.durationSec)} (viso ${formatDuration(r.totalSec)})` : formatDuration(r.durationSec)} · {r.totalSetsDone}/{r.totalSetsPlanned} setų
                     {multiProgram && programNameOf(r) ? ` · ${programNameOf(r)}` : ''}
                   </span>
                 </span>

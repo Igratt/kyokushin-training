@@ -28,7 +28,7 @@ export type Action =
   | { type: 'STRETCH_SKIP'; now: number }
   | { type: 'STRETCH_BACK'; now: number }
   | { type: 'STRETCH_ADD'; seconds: number; now: number }
-  | { type: 'STRETCH_EXIT' }
+  | { type: 'STRETCH_EXIT'; now: number }
   | { type: 'WORK_START'; now: number }
   | { type: 'WORK_ADVANCE'; now: number }
   | { type: 'WORK_ADD'; seconds: number; now: number }
@@ -45,6 +45,8 @@ export const WORK_PREP_SECONDS = 5;
 const STALE_WORK_MS = 60 * 1000;
 
 const NO_REST = { restEndsAt: null, restSeconds: null, restTarget: null, restLabel: null } as const;
+/** A cool-down left running longer than this (app closed) does not count into the total time. */
+const MAX_COOLDOWN_MS = 45 * 60_000;
 
 function newId(now: number): string {
   return now.toString(36) + '-' + Math.random().toString(36).slice(2, 8);
@@ -145,6 +147,8 @@ export function migrateSession(raw: unknown, programs: Program[]): Session | nul
     stretch: s.stretch && typeof s.stretch.endsAt === 'number' ? s.stretch : null,
     stretched: s.stretched,
     warmedUp: s.warmedUp,
+    warmupEndedAt: s.warmupEndedAt,
+    cooldownEndedAt: s.cooldownEndedAt,
     work: s.work && typeof s.work.endsAt === 'number' && s.phase === 'ACTIVE_SET' && !resting ? s.work : null,
   };
 }
@@ -224,9 +228,17 @@ function completeSet(s: Session, now: number, perSetWeight?: string): Session {
 }
 
 /** Warm-up / cool-down: go to step `index` (a short "get ready" phase first), or finish after the last step. */
+/** Leaving the warm-up / cool-down at `now` (done or left): these times split the workout from them. */
+function leaveStretch(s: Session, list: GuidedList, now: number): Session {
+  const at = new Date(now).toISOString();
+  if (list === 'cooldown') return { ...s, stretch: null, cooldownEndedAt: at };
+  // The warm-up marks the start of the workout only while no set is done yet.
+  return s.logs.some((l) => l.sets.length > 0) ? { ...s, stretch: null } : { ...s, stretch: null, warmupEndedAt: at };
+}
+
 function stretchStep(s: Session, list: GuidedList, index: number, now: number): Session {
   const steps = stretchSteps(s.day, list);
-  if (index >= steps.length) return list === 'warmup' ? { ...s, stretch: null, warmedUp: true } : { ...s, stretch: null, stretched: true };
+  if (index >= steps.length) return { ...leaveStretch(s, list, now), ...(list === 'warmup' ? { warmedUp: true } : { stretched: true }) };
   return {
     ...s,
     stretch: { list, index: Math.max(0, index), phase: 'prep', endsAt: now + STRETCH_PREP_SECONDS * 1000, total: STRETCH_PREP_SECONDS },
@@ -360,7 +372,7 @@ export function reduce(s: Session, a: Action): Session {
       return { ...s, stretch: { ...st, endsAt: st.endsAt + a.seconds * 1000, total: st.total + a.seconds } };
     }
     case 'STRETCH_EXIT':
-      return { ...s, stretch: null };
+      return s.stretch ? leaveStretch(s, s.stretch.list ?? 'cooldown', a.now) : s;
     case 'SWAP_VARIANT': {
       // Only before the first set of that exercise, so the logged sets always belong to one version.
       const ex = day.exercises[a.exerciseIndex];
@@ -404,6 +416,13 @@ export function effectiveSets(s: Session, exerciseIndex: number): SetLog[] {
 export function toRecord(s: Session): WorkoutRecord {
   const { done, planned } = progress(s);
   const finishedAt = s.finishedAt ?? (lastSetTime(s) || s.startedAt);
+  const start = Date.parse(s.startedAt);
+  const end = Date.parse(finishedAt);
+  const warm = s.warmupEndedAt ? Date.parse(s.warmupEndedAt) : NaN;
+  const cool = s.cooldownEndedAt ? Date.parse(s.cooldownEndedAt) : NaN;
+  // The workout itself starts when the warm-up ended; everything ends with the cool-down.
+  const workFrom = warm >= start && warm <= end ? warm : start;
+  const allTo = cool >= end && cool - end <= MAX_COOLDOWN_MS ? cool : end;
   return {
     id: s.id,
     programId: s.programId,
@@ -414,6 +433,8 @@ export function toRecord(s: Session): WorkoutRecord {
     startedAt: s.startedAt,
     finishedAt,
     durationSec: Math.max(0, Math.round((Date.parse(finishedAt) - Date.parse(s.startedAt)) / 1000)),
+    workSec: Math.max(0, Math.round((end - workFrom) / 1000)),
+    totalSec: Math.max(0, Math.round((allTo - start) / 1000)),
     totalSetsDone: done,
     totalSetsPlanned: planned,
     exercises: s.day.exercises.map((ex, i) => ({

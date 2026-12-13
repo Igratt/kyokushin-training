@@ -205,7 +205,7 @@ export default function App() {
         return;
       }
       if (v.name === 'stretch') {
-        dispatch({ type: 'STRETCH_EXIT' });
+        dispatch({ type: 'STRETCH_EXIT', now: Date.now() });
         return;
       }
       if (v.name === 'complete') {
@@ -279,7 +279,7 @@ export default function App() {
       break;
     case 'stretch':
       screen = session?.stretch ? (
-        <Stretch session={session} dispatch={dispatch} settings={settings} onExit={() => dispatch({ type: 'STRETCH_EXIT' })} />
+        <Stretch session={session} dispatch={dispatch} settings={settings} onExit={() => dispatch({ type: 'STRETCH_EXIT', now: Date.now() })} />
       ) : (
         <></>
       );

@@ -163,6 +163,8 @@ ul, ol { padding: 0; list-style: none; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
 .stat-num { font-size: 30px; color: var(--day); }
+/* Two times side by side, the set count under them across the full width. */
+.stats > .stat:nth-child(3):last-child { grid-column: 1 / -1; }
 .sum-list { display: grid; gap: 8px; }
 .sum-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; }
 .sum-name { font-weight: 700; }

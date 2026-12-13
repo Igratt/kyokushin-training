@@ -27,8 +27,12 @@ export default function Complete({ session: s, suggested, dispatch, onClose, onD
 
       <div className="stats">
         <div className="stat">
-          <div className="h-display stat-num">{formatDuration(rec.durationSec)}</div>
-          <div className="muted small">trukmė</div>
+          <div className="h-display stat-num">{formatDuration(rec.workSec ?? rec.durationSec)}</div>
+          <div className="muted small">treniruotė</div>
+        </div>
+        <div className="stat">
+          <div className="h-display stat-num">{formatDuration(rec.totalSec ?? rec.durationSec)}</div>
+          <div className="muted small">{s.cooldownEndedAt ? 'viskas su apšilimu ir tempimu' : 'viskas iki tempimo'}</div>
         </div>
         <div className="stat">
           <div className="h-display stat-num">

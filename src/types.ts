@@ -152,6 +152,10 @@ export interface Session {
   stretched?: boolean;
   /** The warm-up was done to the end. */
   warmedUp?: boolean;
+  /** When the warm-up ended (done or left) before the first set: the workout itself starts here. */
+  warmupEndedAt?: string;
+  /** When the cool-down last ended (done or left). */
+  cooldownEndedAt?: string;
   /** Running timer of a timed set (null when none). */
   work?: WorkRun | null;
 }
@@ -185,6 +189,10 @@ export interface WorkoutRecord {
   stretched?: boolean;
   /** The warm-up was done. */
   warmedUp?: boolean;
+  /** The workout itself: from the end of the warm-up to the last set. Older records have none. */
+  workSec?: number;
+  /** Everything: warm-up + workout + cool-down. Older records have none. */
+  totalSec?: number;
   updatedAt?: string;
 }
 

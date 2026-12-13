@@ -35,18 +35,18 @@ PROGRAMS = os.path.join(ROOT, "src", "data", "programs")
 ASSETS = os.path.join(ROOT, "public", "assets")
 SETS = 3
 
-CROSS = ("Dešinė ranka + kairė koja", "Kairė ranka + dešinė koja")  # 3 s up, lowered slowly, next side at the beep
+CROSS = ("Dešinė ranka + kairė koja", "Kairė ranka + dešinė koja")  # each held 15 s, next side at the beep (12-13: at 6 s he felt nothing)
 
 BEAR = dict(
-    name="Bear Plank: rankos ir kojos", tag="iš seminaro", reps="1,5 min", seconds=96, rest=55, noWeight=True,
+    name="Bear Plank: rankos ir kojos", tag="iš seminaro", reps="2 min 20 s", seconds=140, rest=55, noWeight=True,
     draw=True,
-    segments=[("Laikyk: keliai virš žemės", 20), ("Dešinė ranka į priekį", 10), ("Kairė koja atgal", 10),
-              ("Kairė ranka į priekį", 10), ("Dešinė koja atgal", 10)] + [(CROSS[i % 2], 6) for i in range(6)],
+    segments=[("Laikyk: keliai virš žemės", 20), ("Dešinė ranka į priekį", 15), ("Kairė koja atgal", 15),
+              ("Kairė ranka į priekį", 15), ("Dešinė koja atgal", 15)] + [(CROSS[i % 2], 15) for i in range(4)],
     description="Pratimas iš kata seminaro. Rankos po pečiais kaip atsispaudimams, keliai sulenkti po klubais ir "
                 "pakelti 2–3 cm nuo žemės, nugara tiesi. Visą laiką presas įtemptas ir korpusas nejuda: klubai "
                 "nesisuka ir nekyla, net kai pakeli ranką ar koją. Laikmatis pats rodo eigą ir pypteli: 20 s tiesiog "
-                "laikai, tada po 10 s dešinė ranka į priekį, kairė koja atgal, kairė ranka, dešinė koja. Paskutinė "
-                "dalis – priešinga ranka ir koja kartu: pyptelėjus pakeli, 3 s laikai ir lėtai nuleidi, kitas "
+                "laikai, tada po 15 s dešinė ranka į priekį, kairė koja atgal, kairė ranka, dešinė koja. Paskutinė "
+                "dalis – priešinga ranka ir koja kartu, po du kartus kiekvieną pusę: pyptelėjus pakeli ir 15 s laikai, kitas "
                 "pyptelėjimas – kita pusė. Kvėpuok ramiai, kvapo nesulaikyk. Jei keliai paliečia žemę, iškart vėl "
                 "pakelk ir tęsk.",
     focus="Core: korpusas tvirtas ir nejuda, kai dirba rankos ir kojos, kaip smūgiuojant ir spiriant.")
